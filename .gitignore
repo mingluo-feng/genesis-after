@@ -1,0 +1,26 @@
+.godot/
+.import/
+.tmp/
+/.local/
+/dist/
+/mods/
+*.tmp
+*.replay
+*.log
+*.pck
+*.exe
+export_credentials.cfg
+.DS_Store
+Thumbs.db
+
+# Local overrides and generated files
+.env
+.env.*
+*.key
+*.pem
+*.zip
+__pycache__/
+*.py[cod]
+.vscode/
+.idea/
+*.blend1

@@ -1,0 +1,19 @@
+{
+  "format": "entity-country-1",
+  "country": {"id":"originium","name":"失控源石","traits":["landless","entity_narrative","objective_record"]},
+  "profile": {
+    "name": "失控源石",
+    "description": "神秘的源石风暴席卷各地，所过之处，源石晶簇遍地生长。相传，一位长发的生灵失去了伴侣，世上才有了第一场源石风暴。",
+    "traits": [],
+    "habitat": {"breath": "none"}
+  },
+  "stats": {"pop": 1, "tech": 1, "rule": 10, "culture": 1},
+  "deposit": {"brush":"crystal","name":"源石晶簇","area":4,"population":true,"surface":{"feature":"originium","field":"源石数量","coverage":"源石覆盖千分比","air":"源石粉尘","sediment":"水中沉尘","animals":"野兽"}},
+  "contact": {"name": "源石感染", "reach": 1, "immune": ["human","species_9a756276b3217556f4680546"], "affects_bodiless":true, "delay": 3, "per_death": 1},
+  "archive": "最后的净土",
+  "feedback": [
+    {"name":"初始扬尘","enabled":true,"every":1,"until":1,"condition":"A.遗留量","op":"增加属性","field":"源石粉尘","amount":"max(0,300-B.源石粉尘)","to":""},
+    {"name":"释放粉尘","enabled":true,"every":1,"until":0,"condition":"min(A.遗留量,A.年份-1)","op":"增加属性","field":"源石粉尘","amount":"max(0,min(300,10*A.遗留量)-B.源石粉尘)","to":""},
+    {"name":"环境污染","enabled":true,"every":1,"until":0,"condition":"A.遗留量","op":"减少属性","field":"植被","amount":"min(5,A.遗留量)","to":""}
+  ]
+}

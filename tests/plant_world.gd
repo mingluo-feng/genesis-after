@@ -1,0 +1,63 @@
+extends "res://tests/plant_cycle.gd"
+
+
+func make_world():
+	var map = sample()
+	var trouble = Types.biomes_problem(map.frozen.biomes,map.land)
+	assert(not trouble,str(trouble))
+	assert(Map.new().restore(map.frozen))
+	var pack = Native.build(map,true)
+	Types.bind_initial(pack,Types.initial_fields(map.frozen.biomes,{}))
+	var w = Sim.new(false)
+	assert(w.set_world({"regions":map,"surface_cycle":Sim.SurfaceCycle.VERSION,"tile_laws":pack,"capitals":{"tuomatou":A}}))
+	assert(w.configure_templates(["tuomatou"]))
+	w.start("林草")
+	return w
+
+
+func _initialize():
+	var w = make_world()
+	var stamp = Records.fingerprint(w)
+	var demo = w.Regional.run(w,"tuomatou",w.nations.tuomatou.shares)
+	assert(demo.ok and stamp==Records.fingerprint(w))
+	var first_order = demo.fabricated.get(A,0)
+	for year in 4:
+		w.step()
+		var s = w.history.back().surface[A]
+		print(year," ",s.canopy)
+		assert(s.trees==s.logging.opening+s.logging.growth-s.logging.loss-s.logging.taken)
+		assert(s.logging.wood==s.logging.materials*Sim.SurfaceCycle.BIOMASS_PER_MATERIAL)
+	assert(first_order==w.history[1].surface[A].logging.materials)
+	var local = settlement(w)
+	assert(local.sites[A].logging==w.history[1].surface[A].logging)
+	assert(Report.place(local,A).any(func(line):return "制成 3 份" in line))
+	var fork = Records.branch(w,0)
+	assert(fork)
+	assert(fork.set_logging_ban(A,true))
+	var original = Records.fingerprint(w)
+	for year in 4: fork.step()
+	assert(fork.history[1].surface[A].logging.wood==0)
+	assert(w.history[1].surface[A].logging.wood>0)
+	assert(fork.history[1].surface[A].trees>w.history[1].surface[A].trees)
+	assert(original==Records.fingerprint(w))
+	var comparison = preload("res://game/history/branch_history.gd").new()
+	assert(comparison.build(w,fork,3))
+	assert(comparison.narrative("tuomatou").any(func(line):return "林冠" in line.text))
+	for run in [w,fork]:
+		var restored = Records.restore(Records.store(run))
+		assert(restored and restored.history==run.history)
+		restored.step()
+		run.step()
+		assert(restored.history==run.history)
+	var nested = Records.branch(fork,2)
+	assert(nested and nested.surface_cycle.logging_bans.has(A))
+	assert(not nested.set_logging_ban(A,true))
+	assert(nested.set_logging_ban(A,false))
+	var pending = Records.restore(Records.store(nested))
+	assert(pending and not pending.surface_cycle.logging_bans.has(A))
+	pending.step()
+	nested.step()
+	assert(pending.history==nested.history and not nested.history.back().surface[A].logging.banned)
+	assert(fork.history[3].surface[A].logging.banned)
+	print("PLANT WORLD PASS")
+	quit()

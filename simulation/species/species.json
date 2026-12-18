@@ -1,0 +1,45 @@
+{
+  "species": {
+    "human": {
+      "name": "人类"
+    },
+    "dwarf": {
+      "name": "矮人"
+    },
+    "elf": {
+      "name": "精灵"
+    },
+    "orc": {
+      "name": "兽人"
+    },
+    "merfolk": {
+      "name": "鲛人"
+    },
+    "newt": {
+      "name": "二刺猿",
+      "aliases": [
+        "二刺螈仌族"
+      ]
+    },
+    "swarm": {
+      "name": "牛牛冲",
+      "aliases": [
+        "冲族"
+      ]
+    },
+    "sign": {
+      "name": "颜文字"
+    }
+  },
+  "habitat": {
+    "*": {"breath":"air","heat":[300,790],"oxygen":[85,100],"humidity":[25,85],"wind":[0,85],"waves":[0,32],"deep":false,"pressure_limit":0},
+    "dwarf": {"heat":[140,690],"oxygen":[65,100],"waves":[0,20]},
+    "elf": {"heat":[300,740],"humidity":[47,100]},
+    "orc": {"heat":[240,860],"humidity":[12,85],"oxygen":[78,100]},
+    "merfolk": {"breath":"amphibious","humidity":[68,100],"water_heat":[80,860],"salt":[35,85],"dissolved":[28,100],"water_pressure":[0,100],"waves":[0,85],"deep":true,"pressure_limit":100},
+    "newt": {"breath":"amphibious","humidity":[60,100],"salt":[0,50],"dissolved":[60,100],"water_heat":[400,810],"water_pressure":[0,30]},
+    "swarm": {"heat":[450,900],"oxygen":[75,100]},
+    "sign": {"breath":"none","heat":[0,1000],"wind":[0,100],"humidity":[0,100],"waves":[0,100]},
+    "human": {}
+  }
+}

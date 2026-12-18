@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "anniversaries": [
+    10,
+    25,
+    50,
+    100,
+    200,
+    500
+  ],
+  "rules": {
+    "return": {
+      "axis": "ranks",
+      "base": 36,
+      "name": "再赴{region}",
+      "text": "当年在{region}受阻，前后未成{times}次，直到今年才取得此地。"
+    },
+    "scar": {
+      "axis": "bond",
+      "base": 42,
+      "name": "{region}旧伤",
+      "text": "探索{region}时曾有折损。相隔{gap}，才把这地方纳入疆域。"
+    },
+    "alternative": {
+      "axis": "choice",
+      "base": 55,
+      "name": "迟到的{region}",
+      "text": "当初若略去“{preference}”，先探的会是{region}。先选的是{old}，今年才取得{region}。"
+    },
+    "balance": {
+      "axis": "yield",
+      "base": 22,
+      "name": "{old}旧册",
+      "text": "当年取得{old}，外派与新生相抵。如今取得{region}，又是外派与新生相抵。"
+    },
+    "surpass": {
+      "axis": "bond",
+      "base": 53,
+      "name": "{region}旧伤",
+      "text": "{region}那年，探索有折损，疆域却扩大了。如今在册人口首次超过立国之初。"
+    },
+    "burden": {
+      "axis": "burden",
+      "base": 54,
+      "name": "{region}之失",
+      "text": "当年在{region}探索受挫，人口折去一半。如今最后的口粮也没能给足。"
+    },
+    "recover": {
+      "axis": "ranks",
+      "base": 48,
+      "name": "空仓之年",
+      "text": "那回年末无余粮，还因缺粮减了人。今年同样没有余粮，口粮却给足了。"
+    },
+    "remember": {
+      "axis": "ranks",
+      "base": 39,
+      "name": "空仓之年",
+      "text": "距那次缺粮减员已有{gap}。同是年末无余粮，今年的口粮已经给足。"
+    },
+    "apply": {
+      "axis": "craft",
+      "base": 39,
+      "name": "第{level}级新法",
+      "text": "从研究达标到第一次用在生产上，中间隔了{gap}。"
+    },
+    "sequel": {
+      "axis": "credit",
+      "base": 55,
+      "name": "第{level}级新法",
+      "text": "前次从达标到用上，隔了{wait}。今年新一级也已达标。"
+    },
+    "boundary": {
+      "axis": "bond",
+      "base": 50,
+      "name": "{region}旧界",
+      "text": "{region}一方已连续{absence}无人在册。邻国向{target}扩张时，仍须把这段旧界算进去。"
+    },
+    "revisit": {
+      "axis": "bond",
+      "base": 75,
+      "name": "{target}与{region}",
+      "text": "当年探索{target}有过折损。后来本国人口归零。如今邻国向{target}扩张，{region}的旧界仍参与判定。"
+    },
+    "custom": {
+      "axis": "choice",
+      "base": 35,
+      "name": "旧例重现",
+      "text": "{gap}前留下记录的这条规则，今年又见于本国史料。"
+    }
+  },
+  "profiles": {
+    "tuomatou": {
+      "recover": [
+        "空仓的两笔账",
+        "那年仓底一空，户册跟着薄了。今年仍旧空仓，口粮账上却没有欠数。"
+      ],
+      "remember": [
+        "空仓的两笔账",
+        "翻到{gap}前，空仓后面紧跟着减员。今天的账到空仓就结清了，口粮分得足。"
+      ],
+      "return": [
+        "{region}悬账",
+        "先前有{times}次，粮支出去了，地册却没添上{region}。今年这笔悬账终于销了。"
+      ],
+      "alternative": [
+        "{region}的旧海图",
+        "若无“{preference}”，当初该先探{region}。{old}先入了册，早了{gap}。"
+      ],
+      "balance": [
+        "{old}的两行账",
+        "从{old}到{region}，隔了{gap}。两回都是外派一行，新生一行，户册上的总数纹丝未动。"
+      ],
+      "boundary": [
+        "{region}的老地契",
+        "{region}一方已连续{absence}无人在册。邻国向{target}拓地，仍得算上这笔旧账。"
+      ]
+    },
+    "leviathan": {
+      "burden": [
+        "{region}的空席",
+        "当年折在{region}的，占了联邦的一半。如今翻到末页，已无一人在册。"
+      ],
+      "revisit": [
+        "{target}的两张海图",
+        "头一张上，探索{target}折了人。隔了{gap}，别人来取{target}。各邦已无人在册，{region}的边界却还在。"
+      ],
+      "boundary": [
+        "{region}旧界",
+        "各邦的名册已空了{absence}。邻国往{target}拓地，海图上那道{region}的旧界依然算数。"
+      ],
+      "recover": [
+        "共担之问",
+        "当初也是空仓，还有公民因饥荒而去。这一次，口粮分到了每个人。"
+      ]
+    },
+    "chong": {
+      "recover": [
+        "饿过的地方",
+        "上次耗尽养分，我们失去了一部分自己。这一次也耗尽了，却够传到每一处。"
+      ],
+      "remember": [
+        "饿过的地方",
+        "{gap}前的饥饿让我们失去了一部分身体。如今养分用尽，所有连接都分到了足够的一份。"
+      ],
+      "scar": [
+        "{region}的断端",
+        "当年伸向{region}，传回一阵痛。隔了{gap}，那一端终于也连上了我们。"
+      ],
+      "return": [
+        "{region}的回声",
+        "我们曾在{region}受阻，如今，那里也是我们感知得到的地方。"
+      ],
+      "alternative": [
+        "{region}的触须",
+        "那年按“{preference}”选了{old}。当初排在它后面的{region}，如今也接上了。",
+        "当初，{old}和{region}只差一个取舍。我们先伸向{old}，隔了{gap}才把{region}也接进身体。"
+      ],
+      "surpass": [
+        "{region}的创口",
+        "{region}接上来的那年，我们折了人。直到今天，连接的数目才第一次超过初生时。"
+      ],
+      "balance": [
+        "从{old}伸出的那一端",
+        "{old}那年，向外伸去的和新长出的恰好相抵。如今在{region}，数来又是一样。"
+      ],
+      "apply": [
+        "第{level}道记忆",
+        "塔记住这件事以后，又过了{gap}，身体才第一次用上它。"
+      ]
+    },
+    "niciyuan": {
+      "recover": [
+        "空仓帖的更正",
+        "上回写到空仓，后面还跟着一条饥荒减员。今天这帖，写完空仓就能收笔。大家都分够了。"
+      ],
+      "remember": [
+        "空仓帖的更正",
+        "翻出{gap}前那页，空仓，还饿死了人。今天再补一条，仓也空了，口粮却发够了。"
+      ],
+      "return": [
+        "{region}旧帖",
+        "把先前那{times}条没拿下{region}的记录翻出来。补个结局，{region}拿到了。"
+      ],
+      "apply": [
+        "农法第{level}帖",
+        "距达标公告已过{gap}，本年补入首次使用的记录。",
+        "{gap}前公布的农法，首次用于本期生产。"
+      ],
+      "sequel": [
+        "农法第{level}帖",
+        "上次更新后隔了{wait}才用上新农法。本次仍将首次使用日期单列。"
+      ],
+      "balance": [
+        "{old}的点名帖",
+        "找到了，{old}那年和这次去{region}一样，有人外派，也有新人。光看总人数，两次都像没更新。"
+      ],
+      "surpass": [
+        "{region}首帖",
+        "{region}拿到了，人却折了。往后翻了{gap}，在册人数才第一次超过开帖时。"
+      ]
+    },
+    "mingmingming": {
+      "recover": [
+        "空仓点名",
+        "(･ω･)人(･ω･) 同样是空仓，这次口粮全发齐了！"
+      ],
+      "remember": [
+        "空仓点名",
+        "(｀･ω･´)ゞ {gap}前空仓缺粮，今年空仓，全体足食。",
+        "(･ω･)人(･ω･) 与{gap}前同为年末无余粮。这次一份口粮都没少发！",
+        "(･ω･)ﾉ 空仓照旧记，足食另记一行。{gap}前未能发齐的口粮，今年全体都领足了。"
+      ],
+      "return": [
+        "重列{region}",
+        "(･ω･)っ {region}上次没能列入国图，本年已补上。"
+      ],
+      "scar": [
+        "{region}的空位",
+        "(._. ) 国图添了{region}，名册为探路的折损留出空位。"
+      ]
+    }
+  },
+  "custom": {}
+}

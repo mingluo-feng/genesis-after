@@ -1,0 +1,163 @@
+{
+  "schema": 1.0,
+  "id": "chong",
+  "name": "牛牛冲族",
+  "stats": {
+    "pop": 6.0,
+    "ap": 2.0,
+    "tech": 1.0,
+    "rule": 4.0,
+    "culture": 2.0
+  },
+  "flavor": "以「牛牛」为首脑的塔群。邻塔协力营造，孤巢加快繁衍，边市带来物资与学问。",
+  "industries": {
+    "farm": 45.0,
+    "mine": 50.0,
+    "lab": 5.0
+  },
+  "policy": [
+    "连片聚居",
+    "森林",
+    "rule"
+  ],
+  "color": "#d98f80",
+  "style": "chong",
+  "national_pen": "collective_voice",
+  "country_base": {
+    "format": "country-base-3",
+    "属性": {
+      "人口": {
+        "类型": "核心",
+        "绑定": "pop"
+      },
+      "科技": {
+        "类型": "核心",
+        "绑定": "tech"
+      },
+      "统治": {
+        "类型": "核心",
+        "绑定": "rule"
+      },
+      "文化": {
+        "类型": "核心",
+        "绑定": "culture"
+      },
+      "住房": {
+        "类型": "核心",
+        "初值": 3.0
+      },
+      "行动力": {
+        "类型": "核心",
+        "初值": 2.0
+      },
+      "留居基数": {
+        "类型": "存量",
+        "初值": 0.65
+      }
+    },
+    "特性": {
+      "保留居民": true,
+      "塔居统筹": true,
+      "首脑号令": true,
+      "集体营造": true,
+      "塔间共建": true,
+      "分巢迟滞": true,
+      "边市互通": true,
+      "塔群同声": true
+    },
+    "规律": {
+      "开拓留居": {
+        "特性": "保留居民",
+        "目标": "每区留居人数",
+        "公式": "A.留居基数"
+      },
+      "塔居统筹": {
+        "国技": "tower",
+        "特性": "塔居统筹",
+        "参数": {
+          "min_population": 6.0,
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.capacity": 1.0
+        }
+      },
+      "首脑号令": {
+        "国技": "command",
+        "特性": "首脑号令",
+        "参数": {
+          "min_population": 6.0,
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.retreat_reduction_pct": 5.0
+        }
+      },
+      "集体营造": {
+        "国技": "assembly",
+        "特性": "集体营造",
+        "参数": {
+          "min_population": 6.0,
+          "base.work": 1.0
+        }
+      },
+      "塔间共建": {
+        "国技": "signal",
+        "特性": "塔间共建",
+        "参数": {
+          "base.work": 1.0,
+          "base.capacity": 1.0
+        }
+      },
+      "分巢迟滞": {
+        "国技": "outpost",
+        "特性": "分巢迟滞",
+        "参数": {
+          "max_population": 2.0,
+          "base.study_yield": -1.0
+        }
+      },
+      "边市互通": {
+        "国技": "fair",
+        "特性": "边市互通",
+        "参数": {
+          "base.production_pct": 15.0,
+          "base.study_yield": 1.0
+        }
+      },
+      "塔群同声": {
+        "国技": "tower_notes",
+        "特性": "塔群同声",
+        "参数": {},
+        "旁注": {
+          "rule": "各塔同记，我们将统治升至 {等级} 级。"
+        }
+      }
+    }
+  },
+  "species": "species_767673d8a7d00f0220864714",
+  "custom_species": {
+    "name": "牛牛冲",
+    "description": "同族聚居时分工筑塔，相邻的塔群互通消息。孤立的聚落另筑新塔，能多容纳居民，繁衍也更快。",
+    "traits": [
+      "cluster",
+      "pulse",
+      "clans",
+      "spread",
+      "fallen_echo"
+    ],
+    "habitat": {
+      "heat": [
+        450.0,
+        900.0
+      ],
+      "oxygen": [
+        75.0,
+        100.0
+      ]
+    }
+  },
+  "field_preferences": {
+    "support_first": true
+  },
+  "illustration_id": "chong",
+  "crest_id": "chong"
+}

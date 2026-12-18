@@ -1,0 +1,17 @@
+{
+  "plain": {"name":"平原","color":"91b66c","terrain":"plain","food_capacity":9,"yield_percent":150,
+    "development": {"clear_limit":5,"road_limit":4,"wear":1,"rest":3,"care_gain":4,"field_years":4,"road_years":7,
+      "costs": {"road":{"workers":1,"materials":2},"keep_road":{"workers":1,"materials":1},"clear":{"workers":1,"materials":1},"keep_field":{"workers":1,"materials":1},"care":{"workers":1,"materials":1}}}},
+  "forest": {"name":"林地","color":"409b82","terrain":"forest","food_capacity":5,"yield_percent":110,
+    "development": {"clear_limit":6,"road_limit":3,"wear":1,"rest":4,"care_gain":4,"field_years":3,"road_years":5,
+      "costs": {"road":{"workers":2,"materials":3},"keep_road":{"workers":1,"materials":2},"clear":{"workers":2,"materials":2},"keep_field":{"workers":1,"materials":1},"care":{"workers":1,"materials":1}}}},
+  "ridge": {"name":"山地","color":"a293b8","terrain":"ridge","food_capacity":2,"yield_percent":85,
+    "development": {"clear_limit":2,"road_limit":2,"wear":1,"rest":1,"care_gain":4,"field_years":6,"road_years":4,
+      "costs": {"road":{"workers":3,"materials":5},"keep_road":{"workers":2,"materials":3},"clear":{"workers":2,"materials":3},"keep_field":{"workers":1,"materials":1},"care":{"workers":1,"materials":1}}}},
+  "valley": {"name":"河谷","color":"d6b16b","terrain":"valley","food_capacity":7,"yield_percent":135,
+    "development": {"clear_limit":4,"road_limit":4,"wear":1,"rest":5,"care_gain":4,"field_years":4,"road_years":6,
+      "costs": {"road":{"workers":1,"materials":3},"keep_road":{"workers":1,"materials":2},"clear":{"workers":1,"materials":1},"keep_field":{"workers":1,"materials":1},"care":{"workers":1,"materials":1}}}},
+  "marsh": {"name":"湿地","color":"63acc4","terrain":"marsh","food_capacity":3,"yield_percent":95,
+    "development": {"clear_limit":3,"road_limit":2,"wear":1,"rest":2,"care_gain":4,"field_years":2,"road_years":3,
+      "costs": {"road":{"workers":2,"materials":4},"keep_road":{"workers":2,"materials":2},"clear":{"workers":2,"materials":3},"keep_field":{"workers":1,"materials":1},"care":{"workers":1,"materials":1}}}}
+}

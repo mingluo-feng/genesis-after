@@ -1,0 +1,61 @@
+{
+  "calendar": "立约",
+  "origin": "各邦立约",
+  "titles": {
+    "found": "联邦定都",
+    "plain": "平原入图",
+    "mine": "矿地开采",
+    "water": "水域入图",
+    "frontier": "海图连拓",
+    "pause": "研究搁置",
+    "discovery": "农法新约",
+    "zero": "最后的口粮",
+    "idle_farm": "各邦转耕"
+  },
+  "gazette": "海图所载属地从 {start} 区增至 {end} 区。各邦为此共外派 {sent} 人。",
+  "account": "各邦年报汇齐。新生 {born} 人，存粮 {food}，年末在册 {pop} 人。",
+  "expand": "海图新添{place}。各邦拨粮 {cost}，派出 {sent} 人。",
+  "hunger": "各邦口粮尚缺 {short}。饥荒减员 {lost} 人，年末在册 {pop} 人。",
+  "advance": "通告各邦，农业改良达 {level} 级，次年施行。",
+  "historian": {
+    "value": "自治与共担",
+    "readings": {
+      "founded": {
+        "verdict": "待立公约",
+        "text": "诸邦若在{terrain}共立一城，先该议定荒年谁向谁开仓。"
+      },
+      "gain": {
+        "verdict": "问过谁了",
+        "text": "地图上添了{terrain}。若要各邦共同供养新地，外派的 {sent} 人也该有发言权。"
+      },
+      "costly": {
+        "verdict": "暂不称贺",
+        "text": "谁决定在折损 {lost} 人之后再派 {sent} 人？卷中记了得失，未载众议。各邦不宜据此称贺。"
+      },
+      "blocked": {
+        "verdict": "再议出资",
+        "text": "这次未能拓地。若仍要各邦出粮，就该让各邦重新表决。"
+      },
+      "loss": {
+        "verdict": "先议抚恤",
+        "text": "探路损失 {lost} 人。倘若得地的好处归各邦，失去人口的代价也该由各邦共担。"
+      },
+      "hunger": {
+        "verdict": "救济优先",
+        "text": "缺粮 {short}，减员 {lost} 人。各邦若只顾自家粮仓，何来同盟之义？"
+      },
+      "last": {
+        "verdict": "公约之问",
+        "text": "尚缺 {short} 粮时，最后一人能向谁求援？若连这件事都无从约定，立约又有何用？"
+      },
+      "discovery": {
+        "verdict": "主张共享",
+        "text": "新农法来年施行。各邦应有取用之权，至于如何耕种，仍由各邦自决。"
+      },
+      "growth": {
+        "verdict": "同享其权",
+        "text": "新添 {born} 人。既然要一同负担公粮，也该一同享有议事的权利。"
+      }
+    }
+  }
+}

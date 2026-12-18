@@ -1,0 +1,20 @@
+{
+  "packs":[
+    {
+      "species":{
+        "reed":{"name":"苇民","traits":{"habitat":["水岸","湿地"]}},
+        "lichen":{"name":"岩衣","traits":{"dormancy":"旱季"}},
+        "echo":{"name":"回声","traits":{"body":"无固定形态"}}
+      }
+    },
+    {"countries":{"delta":{"name":"三汊乡"},"ridge":{"name":"石梁会","government":"工坊合议"},"haven":{"name":"落星谷"}}}
+  ],
+  "layout":{
+    "year":1,
+    "tiles":{
+      "west":{"owner":"delta","near":["east"],"people":{"reed":4,"echo":2},"food":11},
+      "east":{"owner":"ridge","near":["west"],"people":{"lichen":3},"food":7}
+    }
+  },
+  "options":{"moves":[{"from":"west","to":"east","species":"reed","count":2}]}
+}

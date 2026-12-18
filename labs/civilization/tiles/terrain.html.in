@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>先养地，还是先修路？ · 创世纪演化局</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:920px;padding:4vh 24px;background:#f2f1e8;color:#203c35;font:16px/1.65 "Microsoft YaHei",sans-serif}
+h1{font:700 clamp(27px,4vw,39px) STSong,SimSun,serif;margin:10px 0 22px}small,footer{color:#556e63;font-size:14px}
+nav,article{border-radius:15px;background:white;padding:18px 26px;border:1px solid #dadfd5}
+nav div{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}b{width:76px}
+button{font:inherit;cursor:pointer;color:inherit;background:#edf0ea;border:none;border-radius:8px;padding:6px 19px}
+button[aria-pressed=true]{background:#1c6354;color:white}button:hover{box-shadow:inset 0 0 0 2px #4b8571}
+article{margin:16px 0}h2{font-size:21px;margin:0 0 5px}p{margin:6px 0 16px}#rule{margin-top:15px;display:block}
+table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:7px;border-bottom:1px solid #e6e9e1}
+td:first-child,th:first-child{text-align:left}th:nth-child(2){color:#207258}th:last-child{color:#a35522}
+strong{font-size:23px}i{display:block;height:6px;margin:5px 0 0 auto;border-radius:4px;background:#39886f}td:last-child i{background:#c47843}
+@media(max-width:580px){body{padding:15px 10px;font-size:14px}nav,article{padding:13px}nav div{gap:4px}b{width:100%}button{padding:6px 9px}td,th{padding:6px 1px}h2{font-size:18px}}
+</style>
+<small>创世纪 · 演化局　 /　 地块实验　 /　 60 年对照</small>
+<h1>先养地，还是先修路？</h1>
+<nav>
+<div id="terrain"><b>地形</b></div>
+<div id="demand"><b>送粮</b></div>
+<div id="stock"><b>物料</b></div>
+<small id="rule"></small>
+</nav>
+<article aria-live="polite">
+<h2 id="result"></h2><p id="why"></p>
+<table><thead><tr><th>60 年结算</th><th>养地优先</th><th>修路优先</th></tr></thead><tbody id="ledger"></tbody></table>
+</article>
+<footer>粮仓 → 试验地块 → 目的地。全国 20 人，试验地块 6 人，地力初始 60，期初 600 粮。粮仓年产刚好抵消全国口粮。物料只在开局发放。比较的是期末粮食，未给剩余物料折价。数据来自独立试算。</footer>
+<script>
+const catalog=__CATALOG__;
+const lines=`__TERRAIN_CSV__`.trim().split(/\r?\n/), header=lines.shift().split(',');
+const rows=lines.map(line=>Object.fromEntries(line.split(',').map((v,i)=>[header[i],i===0||i===4?v:Number(v)])));
+const selected={terrain:'ridge',demand:14,stock:24};
+const el=k=>document.getElementById(k);
+function buttons(key,entries){
+  for(const [value,text] of entries){
+    const b=document.createElement('button');b.textContent=text;
+    b.onclick=()=>{selected[key]=value;draw()};
+    b.value=value;el(key).appendChild(b);
+  }
+}
+buttons('terrain',Object.entries(catalog).map(([key,t])=>[key,t.name]));
+buttons('demand',[[2,'小村 · 每年 2 粮'],[14,'干道 · 每年 14 粮']]);
+buttons('stock',[[24,'紧缺 · 24 份'],[120,'充足 · 120 份']]);
+function draw(){
+  for(const k in selected) for(const b of el(k).querySelectorAll('button')) b.setAttribute('aria-pressed',String(selected[k])===b.value);
+  const pair=rows.filter(r=>Object.keys(selected).every(k=>r[k]===selected[k]));
+  const a=pair.find(r=>r.priority==='farm'),b=pair.find(r=>r.priority==='road');
+  const land=catalog[selected.terrain],c=land.development.costs;
+  const cost=x=>x.workers+' 人、'+x.materials+' 份物料';
+  el('rule').textContent=land.name+'休养至满地力需 '+a.recovery_years+' 年。修一级路要 '+cost(c.road)+'，养护一次要 '+cost(c.keep_road)+'。';
+  const d=b.final_food-a.final_food, change=(v,pos,neg)=>v===0?'相同':(v>0?pos:neg)+Math.abs(v)+' 粮';
+  el('result').textContent=d===0?'两种方针余粮相同':(d>0?'修路':'养地')+'优先，期末多留 '+Math.abs(d)+' 粮';
+  el('why').textContent='选择修路优先，地块收获'+change(b.harvest-a.harvest,'多 ','少 ')+'，运输消耗'+change(b.loss-a.loss,'多 ','少 ')+'。';
+  const ledger=[['全国期末余粮','final_food'],['地块累计收获','harvest'],['全国运输消耗','loss'],['工程投入（人年）','workers'],['用掉物料','spent'],['缺料停工年数','blocked'],['享受道路减费年数','road_years'],['期末地力','soil']];
+  el('ledger').innerHTML=ledger.map(([name,k],i)=>'<tr><td>'+name+'</td>'+[a,b].map(r=>'<td>'+(i?r[k]:'<strong>'+r[k]+'</strong><i style="width:'+r[k]/Math.max(a[k],b[k])*100+'%"></i>')+'</td>').join('')+'</tr>').join('');
+}
+draw();
+</script></html>

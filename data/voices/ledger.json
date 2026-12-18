@@ -1,0 +1,23 @@
+{
+  "schema": 2,
+  "keywords": ["码头","商业","贸易","商人","账簿","城邦","行会","货物"],
+  "name": "商港账簿",
+  "we": "本埠",
+  "people": "街坊",
+  "lines": {
+    "annals.route": ["第 {start} 年的勘察簿上，依「{preference}」选了{region}，舍了{alternative}。第 {year} 年，{region}登记入册。"],
+    "founded": ["{we}开张，先记两笔底账。粮 {food}，矿 {ore}。"],
+    "explore.success": ["图上添了一笔，{region} 是{terrain}。"],
+    "expand.success": ["地契簿上添了{terrain}一块。", "请把 {region} 记入{we}地册。"],
+    "growth": ["添了 {born} 位{people}，口粮账得重算了。"],
+    "famine": ["粮账上短了 {short}，户册上少了 {lost} 位{people}。"],
+    "famine.zero": ["账上还差 {short} 份粮。往后，谁来结这笔账呢？"],
+    "overflow": ["仓里搁不下的 {food} 份粮，照损耗入账。"],
+    "annals.found": ["开埠那笔底账，粮有 {food}，人有 {pop}。"],
+    "annals.frontier": ["地册第二页迟至第 {year} 年才翻开，头一笔写的是{terrain}。"],
+    "annals.retry": ["同一处{terrain}，上回报的是探路未果，隔了 {years} 年才有准信。"],
+    "annals.effective": ["第 {start} 年记下的新农法，到第 {year} 年才算用上。"],
+    "annals.fallow": ["先是全力转耕，粮食入账为零。隔了 {years} 年，户册也记了个零。"],
+    "annals.last": ["开埠时户册上有 {pop} 人。末笔账上，欠粮 {short}，无人可还。"]
+  }
+}

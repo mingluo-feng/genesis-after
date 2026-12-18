@@ -1,0 +1,201 @@
+{
+  "format": "tile-entities-1",
+  "name": "林居与水磨坊",
+  "definitions": [
+    {
+      "driver": "harvest",
+      "effects": {
+        "food_capacity": 15
+      },
+      "grace": 2,
+      "id": "field",
+      "kind": "land",
+      "limit": 600,
+      "name": "农田",
+      "pace": 70,
+      "retreat": 45,
+      "symbol": "field",
+      "when": {
+        "min": {
+          "harvest": 1,
+          "population": 1
+        }
+      }
+    },
+    {
+      "driver": "farmers",
+      "effects": {
+        "yield_percent": 2
+      },
+      "grace": 1,
+      "id": "pasture",
+      "kind": "land",
+      "limit": 200,
+      "name": "牧场",
+      "pace": 25,
+      "retreat": 30,
+      "symbol": "pasture",
+      "when": {
+        "max": {
+          "cover": 750
+        },
+        "min": {
+          "farmers": 15,
+          "soil": 20
+        }
+      }
+    },
+    {
+      "driver": "cover",
+      "grace": 0,
+      "id": "grove",
+      "kind": "nature",
+      "limit": 1000,
+      "name": "自然林",
+      "pace": 40,
+      "retreat": 80,
+      "symbol": "woods"
+    },
+    {
+      "grace": 3,
+      "id": "village",
+      "kind": "settlement",
+      "name": "居民点",
+      "size": 1,
+      "symbol": "wood_town",
+      "tiers": [
+        {
+          "min": 1,
+          "name": "村落"
+        },
+        {
+          "min": 150,
+          "name": "集镇"
+        },
+        {
+          "min": 350,
+          "name": "城市"
+        },
+        {
+          "min": 700,
+          "name": "大城"
+        }
+      ],
+      "when": {
+        "min": {
+          "population": 1
+        }
+      },
+      "overlap": [
+        "grove"
+      ],
+      "tags": [
+        "wood",
+        "settled"
+      ]
+    },
+    {
+      "build": {
+        "materials": 2,
+        "staff": 1,
+        "upkeep": 0,
+        "workers": 3,
+        "years": 2
+      },
+      "effects": {
+        "food_capacity": 40
+      },
+      "grace": 4,
+      "id": "granary",
+      "kind": "facility",
+      "name": "谷仓",
+      "size": 1,
+      "symbol": "granary",
+      "when": {
+        "min": {
+          "population": 60
+        },
+        "requires": [
+          "village"
+        ]
+      }
+    },
+    {
+      "build": {
+        "materials": 3,
+        "staff": 1,
+        "upkeep": 1,
+        "workers": 4,
+        "years": 2
+      },
+      "effects": {
+        "yield_percent": 5
+      },
+      "grace": 5,
+      "id": "canal",
+      "kind": "facility",
+      "name": "灌渠",
+      "size": 2,
+      "symbol": "irrigation",
+      "when": {
+        "min": {
+          "water": 30
+        },
+        "requires": [
+          "field"
+        ]
+      }
+    },
+    {
+      "effects": {
+        "food_capacity": 10
+      },
+      "id": "road",
+      "kind": "route",
+      "name": "陆路",
+      "symbol": "road",
+      "when": {
+        "min": {
+          "road": 1
+        }
+      }
+    },
+    {
+      "id": "watermill",
+      "kind": "facility",
+      "name": "水磨坊",
+      "description": "已有农田和居民点，水量充足时建造，可与农田共用位置。",
+      "symbol": "watermill",
+      "min_zoom": 2,
+      "tags": [
+        "water",
+        "grain"
+      ],
+      "size": 1,
+      "overlap": [
+        "field"
+      ],
+      "when": {
+        "requires": [
+          "field",
+          "village"
+        ],
+        "min": {
+          "water": 30,
+          "population": 30
+        }
+      },
+      "build": {
+        "workers": 2,
+        "materials": 1,
+        "years": 2,
+        "staff": 1,
+        "upkeep": 0
+      },
+      "grace": 3,
+      "effects": {
+        "yield_percent": 3
+      }
+    }
+  ]
+}

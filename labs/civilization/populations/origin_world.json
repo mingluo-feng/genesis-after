@@ -1,0 +1,22 @@
+{
+  "packs":[
+    {
+      "species":{"reed":{"name":"苇民"},"stone":{"name":"岩民"}},
+      "origins":{
+        "valley":{"name":"河谷聚居","people":{"reed":10},"food":5,"mix":{"reed":{"甲":5,"乙":5}}},
+        "outpost":{"name":"山口聚落","people":{"reed":1},"food":3},
+        "pier":{"name":"沿河商埠","people":{"stone":2},"food":8}
+      }
+    },
+    {"countries":{"hill":{"name":"河谷乡"},"port":{"name":"渡口城"}}}
+  ],
+  "layout":{
+    "year":1,
+    "tiles":{
+      "low":{"owner":"hill","near":["high","east"],"origin":"valley","harvest":0},
+      "high":{"owner":"hill","near":["low"],"origin":"outpost","harvest":0,"attraction":2},
+      "east":{"owner":"port","near":["low"],"origin":"pier","harvest":0,"attraction":4,"settlement_limit":5}
+    }
+  },
+  "options":{"auto_migrate":true,"end_year":true}
+}

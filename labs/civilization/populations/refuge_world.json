@@ -1,0 +1,30 @@
+{
+  "packs":[
+    {
+      "countries":{
+        "niciyuan":{"name":"二刺螈仌","required_primary":"newt"},
+        "port":{"name":"河口"},
+        "haven":{"name":"旧垒城","city_state":true}
+      }
+    }
+  ],
+  "layout":{
+    "year":1,
+    "tiles":{
+      "fort":{
+        "owner":"niciyuan",
+        "near":["plain"],
+        "people":{"newt":3,"orc":2},
+        "mix":{"newt":{"甲":2,"乙":1}},
+        "food":6,
+        "harvest":4,
+        "refuge_city":"haven"
+      },
+      "plain":{"owner":"niciyuan","near":["fort","crossing"],"people":{"human":2},"food":2,"harvest":2},
+      "crossing":{"owner":"","near":["plain","bank"],"people":{},"food":0,"harvest":0},
+      "bank":{"owner":"port","near":["crossing"],"people":{"elf":3},"food":8,"harvest":6,"deep_allowed":{"elf":true,"human":true}}
+    }
+  },
+  "options":{"changes":[{"kind":"death","tile":"fort","species":"newt","count":1,"mix":{"甲":1}}],"end_year":true},
+  "following_years":[{"end_year":true}]
+}

@@ -1,0 +1,265 @@
+{
+  "schema": 1.0,
+  "id": "tuomatou",
+  "name": "托码头",
+  "stats": {
+    "pop": 3.0,
+    "ap": 2.0,
+    "tech": 4.0,
+    "rule": 3.0,
+    "culture": 3.0
+  },
+  "flavor": "各族共居的港口城邦。译馆汇集学问，街坊轮值议事，工匠靠新技术弥补物资短缺。",
+  "industries": {
+    "farm": 65.0,
+    "mine": 20.0,
+    "lab": 15.0
+  },
+  "policy": [
+    "沿岸屯粮",
+    "平原",
+    "tech"
+  ],
+  "color": "#7fd1c1",
+  "style": "tuomatou",
+  "national_pen": "port_voice",
+  "country_base": {
+    "format": "country-base-3",
+    "属性": {
+      "人口": {
+        "类型": "核心",
+        "绑定": "pop"
+      },
+      "科技": {
+        "类型": "核心",
+        "绑定": "tech"
+      },
+      "统治": {
+        "类型": "核心",
+        "绑定": "rule"
+      },
+      "文化": {
+        "类型": "核心",
+        "绑定": "culture"
+      },
+      "住房": {
+        "类型": "核心",
+        "初值": 2.0
+      },
+      "行动力": {
+        "类型": "核心",
+        "初值": 2.0
+      },
+      "留居基数": {
+        "类型": "存量",
+        "初值": 0.65
+      }
+    },
+    "特性": {
+      "保留居民": true,
+      "诸港译馆": true,
+      "港口百业": true,
+      "沿岸仓城": true,
+      "外来者登记": true,
+      "资源紧缺": true,
+      "街坊轮值": true,
+      "革新": true,
+      "多劳多得": true,
+      "诸港往来簿": true
+    },
+    "规律": {
+      "开拓留居": {
+        "特性": "保留居民",
+        "目标": "每区留居人数",
+        "公式": "A.留居基数"
+      },
+      "诸港译馆": {
+        "国技": "translation",
+        "特性": "诸港译馆",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.study_yield": 1.0
+        }
+      },
+      "港口百业": {
+        "国技": "port",
+        "特性": "港口百业",
+        "参数": {
+          "base.work": 1.0,
+          "base.production_pct": 10.0
+        }
+      },
+      "沿岸仓城": {
+        "国技": "dock",
+        "特性": "沿岸仓城",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.capacity": 1.0
+        }
+      },
+      "外来者登记": {
+        "国技": "adopt",
+        "特性": "外来者登记",
+        "参数": {
+          "base.retreat_reduction_pct": 10.0,
+          "base.capacity": 1.0
+        }
+      },
+      "资源紧缺": {
+        "国技": "scarcity",
+        "特性": "资源紧缺",
+        "参数": {
+          "every": 1.0,
+          "max_rank": 5.0,
+          "base.production_pct": -25.0,
+          "per_rank.production_pct": 10.0
+        }
+      },
+      "街坊轮值": {
+        "国技": "jury",
+        "特性": "街坊轮值",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.retreat_reduction_pct": 5.0
+        },
+        "触发": {
+          "when": "mixed"
+        }
+      },
+      "革新": {
+        "国技": "innovation",
+        "特性": "革新",
+        "参数": {
+          "value": 10.0
+        }
+      },
+      "多劳多得": {
+        "国技": "demand",
+        "特性": "多劳多得",
+        "参数": {
+          "value": 2.0,
+          "cap": 30.0
+        }
+      },
+      "诸港往来簿": {
+        "国技": "ledger_notes",
+        "特性": "诸港往来簿",
+        "参数": {},
+        "旁注": {
+          "transfer": "调粮簿记，{起点}运往{终点}，实收{数量}粮。"
+        }
+      }
+    }
+  },
+  "population_mix": {
+    "species_9a756276b3217556f4680546": 8500,
+    "species_a9264958db0d268ae5771876": 800,
+    "species_1742c0aaea90b27da7d53a07": 500,
+    "species_f1c87deb60961b21d93a43a8": 200
+  },
+  "species_profiles": {
+    "species_9a756276b3217556f4680546": {
+      "name": "人类",
+      "description": "擅长在平原耕作，与其他种族混居时能互相学习。",
+      "traits": [
+        "farming",
+        "learning",
+        "market",
+        "hearth_names"
+      ]
+    },
+    "species_a9264958db0d268ae5771876": {
+      "name": "鲛人",
+      "description": "临水聚居，在水域劳动更高效，也善于借潮汐传讯。",
+      "traits": [
+        "shore",
+        "tide",
+        "song",
+        "tide_marks"
+      ],
+      "habitat": {
+        "breath": "amphibious",
+        "humidity": [
+          68.0,
+          100.0
+        ],
+        "water_heat": [
+          80.0,
+          860.0
+        ],
+        "salt": [
+          35.0,
+          85.0
+        ],
+        "dissolved": [
+          28.0,
+          100.0
+        ],
+        "water_pressure": [
+          0.0,
+          100.0
+        ],
+        "waves": [
+          0.0,
+          85.0
+        ],
+        "deep": true,
+        "pressure_limit": 100.0
+      }
+    },
+    "species_1742c0aaea90b27da7d53a07": {
+      "name": "矮人",
+      "description": "依山筑居，善于开垦梯田，也能利用道路回收旧物。",
+      "traits": [
+        "rock",
+        "terrace",
+        "vault",
+        "tinker",
+        "grudge_book"
+      ],
+      "habitat": {
+        "heat": [
+          140.0,
+          690.0
+        ],
+        "oxygen": [
+          65.0,
+          100.0
+        ],
+        "waves": [
+          0.0,
+          20.0
+        ]
+      }
+    },
+    "species_f1c87deb60961b21d93a43a8": {
+      "name": "精灵",
+      "description": "栖居林冠，在森林中采食。幼年期长，善于积累知识。",
+      "traits": [
+        "canopy",
+        "rings",
+        "slow",
+        "forager",
+        "leaf_years"
+      ],
+      "habitat": {
+        "heat": [
+          300.0,
+          740.0
+        ],
+        "humidity": [
+          47.0,
+          100.0
+        ]
+      }
+    }
+  },
+  "field_preferences": {
+    "coastal": true
+  },
+  "illustration_id": "tuomatou",
+  "crest_id": "tuomatou"
+}

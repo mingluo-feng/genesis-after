@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "keywords": ["节点","集群","算法","机械","首脑","蜂巢","机器","计算"],
+  "name": "集群日志",
+  "we": "集群",
+  "people": "节点",
+  "lines": {
+    "annals.route": ["第 {start} 年，{preference}。移除该项会选{alternative}，实际探测{region}。第 {year} 年，{region}接入。"],
+    "founded": ["{we}首次同步。{pop} 个{people}，接入点 {place}。"],
+    "explore.success": ["地图缓存已更新。{place}。", "识别到{terrain}。写入位置 {region}。"],
+    "explore.failure": ["{region} 的探测请求未完成。"],
+    "expand.success": ["接入 {region}。{we}边界已更新。"],
+    "expand.failure": ["未能接入 {region}。"],
+    "growth": ["{born} 个新{people}上线。在线总数 {after}。"],
+    "famine": ["供给不足，{lost} 个{people}离线。"],
+    "famine.one": ["我们……现在是我了。"],
+    "famine.zero": ["最后一次同步。在线{people}数为零。"],
+    "overflow": ["超出存储容量，已丢弃 {food} 单位粮食。"],
+    "discovery": ["农业协议 v{after} 等待部署。"],
+    "effective": ["农业协议 v{level} 已启用。"],
+    "annals.found": ["原始备份：{terrain}，{region}。当时，{we}由 {pop} 个{people}构成。"],
+    "annals.frontier": ["初始领地为{origin}。第 {year} 年，首次写入新的边界。"],
+    "annals.retry": ["{place}。从探测失败到取得数据，间隔 {years} 年。"],
+    "annals.effective": ["第 {start} 年生成的改良方案，于第 {year} 年投入运行。"],
+    "annals.fallow": ["第 {start} 年，农业负载 100%，产出为零。{years} 年后，在线数也归了零。"],
+    "annals.last": ["初始{people}数 {pop}，最终为零。末次供给缺口 {short}。"]
+  }
+}

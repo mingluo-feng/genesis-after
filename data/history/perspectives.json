@@ -1,0 +1,519 @@
+{
+  "schema": 1,
+  "axes": {
+    "yield": "生计与回报",
+    "burden": "个人与共担",
+    "bond": "连接与延续",
+    "credit": "声望与承认",
+    "ranks": "阵形与荣誉",
+    "choice": "自主与取舍",
+    "craft": "求知与应用"
+  },
+  "topics": {
+    "founding": [
+      "立国",
+      32,
+      "bond",
+      "choice",
+      "land"
+    ],
+    "allocation": [
+      "改配人力",
+      5,
+      "choice",
+      "yield",
+      "people"
+    ],
+    "scout": [
+      "探明新地",
+      7,
+      "craft",
+      "choice",
+      "scout"
+    ],
+    "retreat": ["撤出边地", 28, "burden", "ranks", "land"],
+    "claim": [
+      "取得地区",
+      13,
+      "ranks",
+      "credit",
+      "land"
+    ],
+    "repulse": [
+      "扩张未果",
+      14,
+      "ranks",
+      "yield",
+      "land"
+    ],
+    "scout_loss": [
+      "探索折损",
+      26,
+      "burden",
+      "ranks",
+      "loss"
+    ],
+    "costly_claim": [
+      "折损后取得同一地区",
+      30,
+      "ranks",
+      "burden",
+      "loss"
+    ],
+    "choice_claim": [
+      "偏好改变选址后取得该地",
+      21,
+      "choice",
+      "credit",
+      "land"
+    ],
+    "return_claim": [
+      "受挫后再取原地",
+      28,
+      "credit",
+      "ranks",
+      "land"
+    ],
+    "stores": [
+      "收支结余",
+      0,
+      "yield",
+      "burden",
+      "food"
+    ],
+    "first_harvest": [
+      "首次收成",
+      28,
+      "yield",
+      "credit",
+      "food"
+    ],
+    "first_mine": [
+      "首次采得矿石",
+      21,
+      "yield",
+      "craft",
+      ""
+    ],
+    "overflow": [
+      "粮食溢出",
+      10,
+      "yield",
+      "burden",
+      "food"
+    ],
+    "growth": [
+      "新生",
+      12,
+      "bond",
+      "yield",
+      "birth"
+    ],
+    "population_peak": [
+      "人口新高",
+      20,
+      "bond",
+      "credit",
+      "people"
+    ],
+    "unchanged_population": [
+      "有新生而总人数未变",
+      27,
+      "bond",
+      "ranks",
+      "birth"
+    ],
+    "famine": [
+      "缺粮减员",
+      50,
+      "burden",
+      "yield",
+      "loss"
+    ],
+    "last_ration": [
+      "缺粮后人口归零",
+      100,
+      "burden",
+      "bond",
+      "loss"
+    ],
+    "fallow": [
+      "全力转耕仍无收成",
+      26,
+      "yield",
+      "choice",
+      "food"
+    ],
+    "empty_stores": [
+      "连年无余粮",
+      10,
+      "burden",
+      "yield",
+      "food"
+    ],
+    "research_run": [
+      "连续研究",
+      12,
+      "craft",
+      "bond",
+      ""
+    ],
+    "land_run": [
+      "接连拓地",
+      12,
+      "ranks",
+      "bond",
+      "land"
+    ],
+    "discovery": [
+      "研究突破",
+      34,
+      "credit",
+      "craft",
+      "discovery"
+    ],
+    "adoption": [
+      "成果生效",
+      21,
+      "craft",
+      "credit",
+      "discovery"
+    ],
+    "first_use": [
+      "首次用于生产",
+      29,
+      "craft",
+      "yield",
+      "discovery"
+    ],
+    "border_legacy": [
+      "旧疆影响邻地判定",
+      18,
+      "bond",
+      "choice",
+      "land"
+    ],
+    "custom": [
+      "扩展记录",
+      12,
+      "choice",
+      "burden",
+      ""
+    ]
+  },
+  "rules": {},
+  "profiles": {
+    "neutral": {
+      "name": "纪事",
+      "worldview": "先辨明事情的先后，再考察其中的得失。",
+      "weights": {
+        "yield": 40,
+        "burden": 40,
+        "bond": 40,
+        "credit": 40,
+        "ranks": 40,
+        "choice": 40,
+        "craft": 40
+      },
+      "concepts": {
+        "people": "人口",
+        "land": "领地",
+        "food": "粮食",
+        "loss": "折损",
+        "birth": "新生",
+        "discovery": "研究突破",
+        "scout": "探索"
+      },
+      "motifs": {
+        "yield": [
+          "仓廪",
+          "所得能否支应所需？"
+        ],
+        "burden": [
+          "天平",
+          "谁承受了代价？"
+        ],
+        "bond": [
+          "年轮",
+          "什么延续至今？"
+        ],
+        "credit": [
+          "纪年",
+          "何事值得单独一记？"
+        ],
+        "ranks": [
+          "名册",
+          "有哪些得失须分开记载？"
+        ],
+        "choice": [
+          "岔路",
+          "当初有哪些选择？"
+        ],
+        "craft": [
+          "手稿",
+          "新知何时见于实用？"
+        ]
+      }
+    },
+    "tuomatou": {
+      "name": "托码头",
+      "worldview": "一趟买卖要算到船回港，连明年再出海的本钱也得算进去。",
+      "weights": {
+        "yield": 100,
+        "burden": 37,
+        "bond": 25,
+        "credit": 52,
+        "ranks": 21,
+        "choice": 72,
+        "craft": 66
+      },
+      "concepts": {
+        "people": "港民",
+        "land": "地界",
+        "food": "存粮",
+        "loss": "折人",
+        "birth": "添丁",
+        "discovery": "新法",
+        "scout": "探路"
+      },
+      "motifs": {
+        "yield": [
+          "压舱粮",
+          "留下的够不够下一趟开船？"
+        ],
+        "burden": [
+          "分账簿",
+          "好处与亏空，算在同一户头上么？"
+        ],
+        "bond": [
+          "长契",
+          "这桩生计能做几代？"
+        ],
+        "credit": [
+          "商号招牌",
+          "名声能换来下一单生意么？"
+        ],
+        "ranks": [
+          "归港清单",
+          "货有了着落，人呢？"
+        ],
+        "choice": [
+          "两张海图",
+          "当初挑这条路，图的是什么？"
+        ],
+        "craft": [
+          "秤盘",
+          "新法到底多称出了多少东西？"
+        ]
+      }
+    },
+    "leviathan": {
+      "name": "利维坦联合众国",
+      "worldview": "众人同享的权利，须经得起落在一个人身上的代价。",
+      "weights": {
+        "yield": 52,
+        "burden": 100,
+        "bond": 42,
+        "credit": 15,
+        "ranks": 25,
+        "choice": 95,
+        "craft": 38
+      },
+      "concepts": {
+        "people": "公民",
+        "land": "邦土",
+        "food": "口粮",
+        "loss": "人员损失",
+        "birth": "新生者",
+        "discovery": "新知",
+        "scout": "远探"
+      },
+      "motifs": {
+        "yield": [
+          "共用的粮仓",
+          "存粮够分到每个人手里么？"
+        ],
+        "burden": [
+          "契约的末行",
+          "由一人承受的代价，何以称为共担？"
+        ],
+        "bond": [
+          "相系的船缆",
+          "若有一端松脱，另一端还系着什么？"
+        ],
+        "credit": [
+          "署名处",
+          "每个出力的人都有署名的地方么？"
+        ],
+        "ranks": [
+          "空席",
+          "说起共同的收获时，可还看得见空出的席位？"
+        ],
+        "choice": [
+          "各自的舵",
+          "哪些事该由当事人自己作主？"
+        ],
+        "craft": [
+          "公用的海图",
+          "谁能用上这份新知？"
+        ]
+      }
+    },
+    "chong": {
+      "name": "牛牛冲族",
+      "worldview": "塔所感到的每一道伤，都属于同一个我。",
+      "weights": {
+        "yield": 30,
+        "burden": 45,
+        "bond": 100,
+        "credit": 14,
+        "ranks": 38,
+        "choice": 56,
+        "craft": 64
+      },
+      "concepts": {
+        "people": "肢体",
+        "land": "感知所及",
+        "food": "养分",
+        "loss": "创口",
+        "birth": "新生的部分",
+        "discovery": "新的领悟",
+        "scout": "试探"
+      },
+      "motifs": {
+        "yield": [
+          "脉动",
+          "养分还够送到最远的一端么？"
+        ],
+        "burden": [
+          "痛觉",
+          "伤在一处，痛会止于那一处么？"
+        ],
+        "bond": [
+          "接续的神经",
+          "新长出的部分，还记得原来的触感么？"
+        ],
+        "credit": [
+          "塔顶的回声",
+          "同一个我，要把功劳归给哪一部分？"
+        ],
+        "ranks": [
+          "断端",
+          "地界向外伸展，哪里却失去了知觉？"
+        ],
+        "choice": [
+          "伸出的触须",
+          "是什么让我向这一侧伸去？"
+        ],
+        "craft": [
+          "记忆的褶皱",
+          "刚刚懂得的事，身体已经会做了么？"
+        ]
+      }
+    },
+    "niciyuan": {
+      "name": "二刺螈仌",
+      "worldview": "本版以首发日期和历次更新为据，保留原帖供复核。",
+      "weights": {
+        "yield": 36,
+        "burden": 29,
+        "bond": 17,
+        "credit": 100,
+        "ranks": 43,
+        "choice": 67,
+        "craft": 91
+      },
+      "concepts": {
+        "people": "同好",
+        "land": "版图",
+        "food": "口粮",
+        "loss": "减员",
+        "birth": "新人",
+        "discovery": "突破",
+        "scout": "探图"
+      },
+      "motifs": {
+        "yield": [
+          "置顶攻略",
+          "照这套办法，往后还养得起多少人？"
+        ],
+        "burden": [
+          "被折叠的回复",
+          "翻到最下面，还有谁的代价没被看见？"
+        ],
+        "bond": [
+          "旧帖",
+          "过了这么久，还有人接着往下写吗？"
+        ],
+        "credit": [
+          "首发帖",
+          "到底该把谁的名字放在第一行？"
+        ],
+        "ranks": [
+          "战绩栏",
+          "只晒收获，漏了哪一栏？"
+        ],
+        "choice": [
+          "分歧帖",
+          "当初选这条路，理由还找得到吗？"
+        ],
+        "craft": [
+          "实测帖",
+          "有人说能用，实测是哪一年？"
+        ]
+      }
+    },
+    "mingmingming": {
+      "name": "名名名",
+      "worldview": "(･ω･)人(･ω･) 全体列阵，一个也不能少。",
+      "weights": {
+        "yield": 36,
+        "burden": 70,
+        "bond": 65,
+        "credit": 53,
+        "ranks": 100,
+        "choice": 18,
+        "craft": 30
+      },
+      "concepts": {
+        "people": "颜文字",
+        "land": "圈过的地方",
+        "food": "袋里的粮",
+        "loss": "空下的括号",
+        "birth": "新面孔",
+        "discovery": "新办法",
+        "scout": "探路"
+      },
+      "motifs": {
+        "yield": [
+          "粮袋",
+          "(･ω･ ) 分完还能剩下一口吗？"
+        ],
+        "burden": [
+          "空括号",
+          "(._. ) 这个位置原来是谁呀？"
+        ],
+        "bond": [
+          "列阵",
+          "(･ω･)人(･ω･) 总数相同，名册变了吗？"
+        ],
+        "credit": [
+          "名册",
+          "(｀･ω･´)ゞ 全体是否在册？"
+        ],
+        "ranks": [
+          "空位",
+          "(･_･ ) 地图画大了，怎么这格还空着？"
+        ],
+        "choice": [
+          "伸向两边的手",
+          "(･ω･)っ 走这边的话，那边的怎么办？"
+        ],
+        "craft": [
+          "涂花的本子",
+          "φ(･_･ ) 写会了，真的会用了吗？"
+        ]
+      }
+    }
+  }
+}

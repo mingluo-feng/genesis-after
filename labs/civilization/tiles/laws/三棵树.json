@@ -1,0 +1,54 @@
+{
+  "format":"tile-laws-7", "name":"三棵树", "time_unit":"年",
+  "species":[{"name":"基线","values":{}}],
+  "actions":[], "space":{}, "outputs":{},
+  "fields":[
+    {"name":"生命","mode":"存量","unit":"点"},
+    {"name":"年龄","mode":"存量","unit":"年"},
+    {"name":"木材","mode":"存量","unit":"份"},
+    {"name":"土壤水","mode":"存量","unit":"毫米"},
+    {"name":"护林力度","mode":"存量","unit":"点"},
+    {"name":"本年防护","mode":"存量","unit":"点","reset":true}
+  ],
+  "objects":[
+    {"name":"对照树","kind":"树","values":{"生命":100,"年龄":0,"木材":10}},
+    {"name":"旱地树","kind":"树","values":{"生命":100,"年龄":0,"木材":10}},
+    {"name":"护林树","kind":"树","values":{"生命":100,"年龄":0,"木材":10}},
+    {"name":"旱地","kind":"地块","values":{"土壤水":20}},
+    {"name":"甲国","kind":"国家","values":{"护林力度":6}}
+  ],
+  "links":[
+    {"name":"扎根","from":"旱地树","to":"旱地"},
+    {"name":"扎根","from":"护林树","to":"旱地"},
+    {"name":"受保护","from":"护林树","to":"甲国"}
+  ],
+  "groups":[
+    {"name":"自然生长","enabled":true},
+    {"name":"地块缺水","enabled":true},
+    {"name":"国家护林","enabled":true}
+  ],
+  "rules":[
+    {"name":"年轮与木材","group":"自然生长","phase":3,"enabled":true,"every":1,
+      "via":"自身","a":"树","b":"全部","when":[{"left":"A.生命","op":">","right":"0"}],
+      "effects":[
+        {"op":"增加","src":"","dst":"A.年龄","amount":"1","ratio":1},
+        {"op":"增加","src":"","dst":"A.木材","amount":"2","ratio":1}
+      ]},
+    {"name":"缺水失去生命","group":"地块缺水","phase":2,"enabled":true,"every":1,
+      "via":"扎根","a":"树","b":"地块","when":[{"left":"A.生命","op":">","right":"0"}],
+      "effects":[{"op":"减少","src":"A.生命","dst":"","amount":"max(0, 30 - B.土壤水 - A.本年防护)","ratio":1}]},
+    {"name":"提供本年防护","group":"国家护林","phase":1,"enabled":true,"every":1,
+      "via":"受保护","a":"树","b":"国家","when":[{"left":"A.生命","op":">","right":"0"}],
+      "effects":[{"op":"增加","src":"","dst":"A.本年防护","amount":"B.护林力度","ratio":1}]}
+  ],
+  "views":[
+    {"name":"三棵树的生命","layout":"趋势图","layers":[
+      {"mode":"属性","value":"生命","kind":"树","via":"","period":"当前","palette":"青绿","opacity":100,"enabled":true,"auto":false,"low":0,"high":100}
+    ]},
+    {"name":"扎根与保护","layout":"关系网","layers":[
+      {"mode":"类别","value":"","kind":"全部","via":"","period":"当前","palette":"湖蓝","opacity":100,"enabled":true,"auto":true,"low":0,"high":100},
+      {"mode":"关系","value":"扎根","kind":"全部","via":"","period":"当前","palette":"金橙","opacity":100,"enabled":true,"auto":true,"low":0,"high":100},
+      {"mode":"关系","value":"受保护","kind":"全部","via":"","period":"当前","palette":"青绿","opacity":100,"enabled":true,"auto":true,"low":0,"high":100}
+    ]}
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "initial": [
+    "tuomatou",
+    "leviathan",
+    "chong",
+    "niciyuan",
+    "mingmingming"
+  ],
+  "default_unchecked": [
+    "frost"
+  ],
+  "templates": {
+    "tuomatou": {
+      "art_name": "工笔淡彩",
+      "art": "用细密墨线刻画物件，以暖色纸面衬托层层淡彩。"
+    },
+    "leviathan": {
+      "art_name": "航海图绘",
+      "art": "参考手绘航海图的线条，用深浅蓝的层次和细金线组织画面。"
+    },
+    "chong": {
+      "art_name": "有机纹理",
+      "art": "使用有机曲线、半透明的层叠纹理和柔和的明暗过渡。"
+    },
+    "niciyuan": {
+      "art_name": "漫画勾线",
+      "art": "采用漫画式勾线、清楚的色块和富有动势的轮廓。"
+    },
+    "mingmingming": {
+      "art_name": "悬墨写意",
+      "art": "用悬空的墨迹勾形，以飞白、顿笔和湿墨的浓淡表现神态，让底色透过笔画间隙。"
+    }
+  },
+  "history_demo": {
+    "country": "leviathan",
+    "seed": "industry-0",
+    "years": 60,
+    "stats": {
+      "tuomatou": {
+        "pop": 3,
+        "ap": 2,
+        "tech": 4,
+        "rule": 3,
+        "culture": 3
+      },
+      "leviathan": {
+        "pop": 2,
+        "ap": 3,
+        "tech": 4,
+        "rule": 2,
+        "culture": 4
+      },
+      "chong": {
+        "pop": 6,
+        "ap": 4,
+        "tech": 1,
+        "rule": 2,
+        "culture": 2
+      },
+      "niciyuan": {
+        "pop": 3,
+        "ap": 2,
+        "tech": 2,
+        "rule": 3,
+        "culture": 5
+      },
+      "mingmingming": {
+        "pop": 4,
+        "ap": 4,
+        "tech": 2,
+        "rule": 2,
+        "culture": 3
+      }
+    }
+  },
+  "new_country": {
+    "schema": 1,
+    "id": "",
+    "name": "",
+    "story": "",
+    "flavor": "",
+    "stats": {
+      "pop": 3,
+      "ap": 2,
+      "rule": 3,
+      "tech": 4,
+      "culture": 3
+    },
+    "policy": [
+      "均衡发展",
+      "平原",
+      "tech"
+    ],
+    "industries": [
+      50,
+      25,
+      25
+    ]
+  }
+}

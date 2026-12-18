@@ -1,0 +1,210 @@
+{
+  "schema": 1.0,
+  "id": "leviathan",
+  "name": "利维坦联合众国",
+  "stats": {
+    "pop": 2.0,
+    "ap": 2.0,
+    "tech": 5.0,
+    "rule": 2.0,
+    "culture": 4.0
+  },
+  "flavor": "鲛人与人类共建的海上联邦。河谷和水泽便于测绘，水泽的客栈能容纳更多居民，增添劳力。",
+  "industries": {
+    "farm": 50.0,
+    "mine": 25.0,
+    "lab": 25.0
+  },
+  "policy": [
+    "向海开拓",
+    "水域",
+    "tech"
+  ],
+  "color": "#7ea6d8",
+  "style": "leviathan",
+  "national_pen": "victory_voice",
+  "country_base": {
+    "format": "country-base-3",
+    "属性": {
+      "人口": {
+        "类型": "核心",
+        "绑定": "pop"
+      },
+      "科技": {
+        "类型": "核心",
+        "绑定": "tech"
+      },
+      "统治": {
+        "类型": "核心",
+        "绑定": "rule"
+      },
+      "文化": {
+        "类型": "核心",
+        "绑定": "culture"
+      },
+      "住房": {
+        "类型": "核心",
+        "初值": 1.0
+      },
+      "行动力": {
+        "类型": "核心",
+        "初值": 2.0
+      },
+      "留居基数": {
+        "类型": "存量",
+        "初值": 0.65
+      }
+    },
+    "特性": {
+      "保留居民": true,
+      "联邦互济": true,
+      "海图院": true,
+      "精英君主": true,
+      "城镇自治": true,
+      "离岸自治": true,
+      "沿岸仓城": true,
+      "海港客栈": true,
+      "联邦海图旁注": true
+    },
+    "规律": {
+      "开拓留居": {
+        "特性": "保留居民",
+        "目标": "每区留居人数",
+        "公式": "A.留居基数"
+      },
+      "联邦互济": {
+        "国技": "federation",
+        "特性": "联邦互济",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.capacity": 1.0
+        }
+      },
+      "海图院": {
+        "国技": "chart",
+        "特性": "海图院",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.study_yield": 1.0
+        },
+        "触发": {
+          "when": "terrain",
+          "terrain": [
+            "marsh",
+            "valley"
+          ]
+        }
+      },
+      "精英君主": {
+        "国技": "elite",
+        "特性": "精英君主",
+        "参数": {
+          "base.production_pct": 10.0,
+          "base.natural_pct": -25.0
+        }
+      },
+      "城镇自治": {
+        "国技": "charter",
+        "特性": "城镇自治",
+        "参数": {
+          "base.work": 1.0,
+          "base.retreat_reduction_pct": -10.0
+        }
+      },
+      "离岸自治": {
+        "国技": "isles",
+        "特性": "离岸自治",
+        "参数": {
+          "base.retreat_reduction_pct": 10.0,
+          "base.capacity": 2.0
+        }
+      },
+      "沿岸仓城": {
+        "国技": "dock",
+        "特性": "沿岸仓城",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.capacity": 1.0
+        }
+      },
+      "海港客栈": {
+        "国技": "pier",
+        "特性": "海港客栈",
+        "参数": {
+          "base.capacity": 1.0,
+          "base.work": 1.0
+        }
+      },
+      "联邦海图旁注": {
+        "国技": "atlas_notes",
+        "特性": "联邦海图旁注",
+        "参数": {},
+        "旁注": {
+          "claim": "把{地区}描入联邦疆界。",
+          "explore": "{地区}{地形}，图上标作{结果}。"
+        }
+      }
+    }
+  },
+  "population_mix": {
+    "species_a9264958db0d268ae5771876": 8000,
+    "species_9a756276b3217556f4680546": 2000
+  },
+  "species_profiles": {
+    "species_a9264958db0d268ae5771876": {
+      "name": "鲛人",
+      "description": "临水聚居，在水域劳动更高效，也善于借潮汐传讯。",
+      "traits": [
+        "shore",
+        "tide",
+        "song",
+        "tide_marks"
+      ],
+      "habitat": {
+        "breath": "amphibious",
+        "humidity": [
+          68.0,
+          100.0
+        ],
+        "water_heat": [
+          80.0,
+          860.0
+        ],
+        "salt": [
+          35.0,
+          85.0
+        ],
+        "dissolved": [
+          28.0,
+          100.0
+        ],
+        "water_pressure": [
+          0.0,
+          100.0
+        ],
+        "waves": [
+          0.0,
+          85.0
+        ],
+        "deep": true,
+        "pressure_limit": 100.0
+      }
+    },
+    "species_9a756276b3217556f4680546": {
+      "name": "人类",
+      "description": "擅长在平原耕作，与其他种族混居时能互相学习。",
+      "traits": [
+        "farming",
+        "learning",
+        "market",
+        "hearth_names"
+      ]
+    }
+  },
+  "field_preferences": {},
+  "illustration_id": "leviathan",
+  "crest_id": "leviathan"
+}

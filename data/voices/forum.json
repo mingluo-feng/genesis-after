@@ -1,0 +1,24 @@
+{
+  "schema": 2,
+  "keywords": ["论坛","网站","网络","网友","关注","帖子","颜文字","弹幕"],
+  "name": "街坊论坛",
+  "we": "咱们",
+  "people": "坛友",
+  "lines": {
+    "annals.route": ["第 {start} 年，关掉「{preference}」本来会去{alternative}。翻到第 {year} 年，咱们当初探的{region}已经拿下了。"],
+    "founded": ["【开帖】{we}这 {pop} 位{people}，以后就在{terrain}扎根了。"],
+    "explore.success": ["【探路帖】{region} 是{terrain}！地图党来收图。"],
+    "explore.failure": ["楼主没探成 {region}，蹲个后续。"],
+    "expand.success": ["【置顶】新版地图来了！多出来那块{terrain}是{we}的。"],
+    "growth": ["欢迎 {born} 位新{people}，进来打个招呼呗！"],
+    "famine.one": ["还有人看这个帖子吗？"],
+    "famine.zero": ["本帖已无人在读。"],
+    "discovery": ["先别急着庆祝，农法第 {effective_round} 年才生效。"],
+    "annals.found": ["翻到第一页了！最早就 {pop} 位{people}，都在{place}。"],
+    "annals.frontier": ["考古找到了！第一次扩地是在第 {year} 年，地形是{terrain}。"],
+    "annals.retry": ["当年说没探成的那块{terrain}，{years} 年后终于有后续了。"],
+    "annals.effective": ["第 {start} 年那条农法预告，第 {year} 年实装了。"],
+    "annals.fallow": ["翻到第 {start} 年那个全员种地、收成为零的帖子，离最后一次断粮只剩 {years} 年。"],
+    "annals.last": ["开帖时有 {pop} 人。最后一页，差 {short} 份粮。"]
+  }
+}

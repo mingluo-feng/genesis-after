@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>采集之后 · 地块生态试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#1a3934;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:30px 24px}header{border-top:4px solid #173c36;padding-top:18px}
+h1,h2,p{margin:0}h1{font:44px/1.6 "SimSun",serif;letter-spacing:.12em}h2{font-size:21px}small,.note{color:#506964;font-size:13px}
+.row,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}
+section{margin-top:24px;border-top:1px solid #c3ccc1;padding-top:18px}
+button,select{font:inherit;color:inherit;background:#fffef9;padding:5px 12px;border:1px solid #afc2b7;border-radius:5px;cursor:pointer}
+button.on{color:white;background:#174a40;border-color:#174a40}button:hover,select:hover{border-color:#174a40}
+.paper{background:#fffef9;border:1px solid #d4dccf;border-radius:8px;margin:12px 0;overflow-x:auto}
+svg{width:100%;min-width:690px;display:block}svg text{font:13px "Microsoft YaHei",sans-serif;fill:#46605a}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:8px 13px;border-bottom:1px solid #e4e8dd}tr:last-child td{border:0}
+th{font-size:13px;color:#4a635c;font-weight:normal;background:#f9faf4}td:first-child,th:first-child{text-align:left}
+td:nth-child(2){font-weight:700}tbody tr:hover{background:#f4f4e7}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#legend{padding:4px 22px 15px;justify-content:center;gap:8px 18px;font-size:13px}#legend label{cursor:pointer;white-space:nowrap}
+#summary{background:#164a42;color:#fffef9;border-radius:6px;padding:13px 17px;margin-top:14px}
+a{color:#236759}#river td:first-child{font-weight:bold}#river td:nth-child(2){font-weight:400}
+@media(max-width:680px){main{padding:14px}h1{font-size:36px}h2{font-size:19px}button,select{font-size:14px}}
+</style>
+<main>
+<header><div class="row"><small>创世纪 · 演化局　 /　 地块生态试算　 02</small><small id="seed"></small></div>
+<h1>采集之后</h1>
+<p id="intro"></p></header>
+<section>
+<div class="row"><h2>同一片土地，六种采集安排</h2>
+<div class="controls"><select id="metric" aria-label="曲线指标"></select><button class="on" id="early">前 350 年</button><button id="all">完整千年</button></div></div>
+<div class="paper"><svg viewBox="0 0 1000 280" id="chart" role="img" aria-label="各组逐年走势"></svg><div class="controls" id="legend"></div></div>
+<p class="note">底色标出第 101 至 200 年。三组在第 200 年末停采，持续组一直采至第 1000 年。点选图例可单独比较重叠的曲线。</p>
+<div id="summary"></div>
+</section>
+<section>
+<div class="row"><h2>关键年份对照</h2><div class="controls"><select id="year" aria-label="关键年份"></select><select id="site" aria-label="地区"><option value="">全图</option></select><button id="source">看上游</button></div></div>
+<div class="paper"><table id="snapshot"></table></div>
+<p class="note" id="units"></p>
+</section>
+<section>
+<div class="row"><h2>只采上游，沿河核对</h2><small>自然演替 → 仅上游采百年</small></div>
+<p id="route"></p>
+<div class="paper"><table id="river"></table></div>
+<p class="note">每行取该地来水、径流、侵蚀或沉积首次出现差异的年份。河道来水年末入账，次年可再外流。邻地植被也会影响自然演替，各项差异可能在不同年份出现。</p>
+</section>
+<section class="note">每年先生长或衰退，再从可用植被中采集。保留线只限制采集，不会把稀疏地补到三成。采出物离开自然系统，未折算成工程物料。水量为毫米 × 地图像素，泥沙按模型表土单位计。<a href="resources.csv" download>下载逐年收支</a></section>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('zh-CN'),pct=n=>n.toFixed(2)+'%',count=Object.keys(data.sites).length;
+const colors=['#154e44','#b5432e','#cc7714','#287dba','#875da1','#749529'],order=[0,5,1,2,3,4];
+const metrics=['面积加权覆盖率 (%)','当年采出量 (百分点)','覆盖至少六成的地区','覆盖不足一成的地区','表土侵蚀量','入海水量','与自然组相差 ≤ 2 个百分点的地区'];
+const enabled=new Set(order);
+let span=350;
+$('seed').textContent=data.seed+' · '+count+' 个地区 · '+data.version;
+$('intro').textContent='前 100 年各地自然生长。此后每年低采最多取走 '+data.light/10+' 个覆盖率百分点，高采和三组百年试验最多取走 '+data.quota/10+' 个百分点。各组同地同年雨量和热度相同。';
+metrics.forEach((m,k)=>$('metric').add(new Option(m,k)));
+data.frames.forEach(y=>$('year').add(new Option('第 '+y+' 年',y)));
+$('year').value=250;
+Object.keys(data.sites).sort((a,b)=>a.localeCompare(b,'zh-CN')).forEach(t=>$('site').add(new Option(t,t)));
+const dot=k=>'<i style="background:'+colors[k]+'"></i>';
+for(const k of order){
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.checked=true;box.style.accentColor=colors[k];
+ box.onchange=()=>{if(box.checked)enabled.add(k);else enabled.delete(k);chart()};
+ label.append(box,' '+data.labels[k]);$('legend').append(label);
+}
+function chart(){
+ const m=+$('metric').value,rows=data.years.slice(0,span);
+ let high=Math.max(1,...rows.flatMap(row=>row.map(a=>a[m])));
+ const step=Math.pow(10,Math.floor(Math.log10(high/4)));
+ high=Math.ceil(high/4/step)*step*4;
+ const x=y=>66+904*(y-1)/(span-1),v=n=>237-194*n/high;
+ let html='<rect x="'+x(101)+'" y="42" width="'+(x(200)-x(101))+'" height="195" fill="#f7edda"/>';
+ for(let j=0;j<5;j++){
+  const n=high*j/4,y=v(n);
+  html+='<path d="M66 '+y+'H970" stroke="#dde4d8"/><text text-anchor="end" x="57" y="'+(y+5)+'">'+(n>=10000?n/10000+'万':+n.toFixed(2))+'</text>';
+ }
+ const years=span===350?[1,50,100,150,200,250,300,350]:[1,100,200,300,400,500,600,700,800,900,1000];
+ for(const year of years)html+='<text text-anchor="middle" x="'+x(year)+'" y="262">'+year+'</text>';
+ for(const k of [4,1,2,3,5,0]){
+  if(!enabled.has(k))continue;
+  const path=rows.map((row,i)=>(i?'L':'M')+x(i+1).toFixed(1)+' '+v(row[k][m]).toFixed(1)).join('');
+  html+='<path d="'+path+'" stroke="'+colors[k]+'" stroke-width="2.4" fill="none" stroke-linejoin="round"/>';
+ }
+ const year=+$('year').value;
+ if(year<=span)html+='<path d="M'+x(year)+' 40V238" stroke="#51675d" stroke-dasharray="4 4"/><text x="'+Math.min(925,Math.max(92,x(year)))+'" y="27" text-anchor="middle">第 '+year+' 年</text>';
+ $('chart').innerHTML=html;
+ $('early').classList.toggle('on',span===350);$('all').classList.toggle('on',span===1000);
+}
+function table(id,headers,lines){
+ const el=$(id);el.replaceChildren();
+ const head=el.createTHead().insertRow();
+ for(const h of headers){const th=document.createElement('th');th.textContent=h;head.append(th)}
+ const body=el.createTBody();
+ for(const [j,line] of lines.entries()){
+  const tr=body.insertRow();
+  line.forEach((v,i)=>{const cell=tr.insertCell();if(id==='snapshot'&&!i)cell.innerHTML=dot(order[j]);cell.append(String(v))});
+ }
+}
+function update(){
+ const year=+$('year').value,t=$('site').value,a=data.sites[t],lines=data.years[year-1];
+ if(year>span)span=1000;
+ chart();
+ if(t){
+  table('snapshot',['方案','覆盖率','采出量','土壤水深','径流折深','侵蚀','沉积','表土存量'],order.map(k=>{
+   const [c,q,w,r,e,d,s]=data.samples[year][t][k];
+   return [data.labels[k],pct(c/10),(q/10).toFixed(1),(w/a).toFixed(1),(r/a).toFixed(1),fmt(e),fmt(d),pct(s/(100*a))];
+  }));
+  $('units').textContent=t+' · 采出量以覆盖率百分点计，水深以毫米计。表土存量为当地容量的百分比。上方折线始终显示全图。';
+ }else{
+  table('snapshot',['方案','覆盖率','采出量','覆盖 ≥ 60%','覆盖 < 10%','侵蚀','入海水量','接近自然组'],order.map(k=>{
+   const [c,q,d,b,e,s,n]=lines[k];
+   return [data.labels[k],pct(c),q.toFixed(2),d,b,fmt(e),fmt(s),n+' / '+count];
+  }));
+  $('units').textContent='覆盖率与当年采出量按面积加权，采出量以覆盖率百分点计。接近自然组指当年覆盖率相差不超过 2 个百分点的地区数。';
+ }
+}
+const year250=data.years[249];
+$('summary').textContent='停采 50 年后，保留三成组有 '+year250[3][6]+' 个地区的覆盖率与同期自然组相差不超过 2 个百分点。未设保留线的停采组有 '+year250[2][6]+' 个地区达到这一标准。';
+$('route').textContent=data.route.join(' → ')+' → 海';
+table('river',['沿河地区','首次差异','来水','径流','侵蚀','沉积'],data.route.map(t=>{
+ const a=data.trace[t];
+ return a?[t,a.year,...['incoming','runoff','eroded','deposit'].map(key=>a[key][0]===a[key][1]?fmt(a[key][0]):a[key].map(fmt).join(' → '))]:[t,'无','—','—','—','—'];
+}));
+$('metric').onchange=chart;$('site').onchange=$('year').onchange=update;
+$('early').onclick=()=>{span=350;chart()};$('all').onclick=()=>{span=1000;chart()};
+$('source').onclick=()=>{$('site').value=data.route[0];$('year').value=102;update()};
+update();
+</script></html>

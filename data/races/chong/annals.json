@@ -1,0 +1,60 @@
+{
+  "calendar": "结群",
+  "origin": "初次连接",
+  "titles": {
+    "found": "首脑扎根",
+    "plain": "平原相连",
+    "mine": "接入矿脉",
+    "water": "接入水域",
+    "frontier": "群体延展",
+    "pause": "记忆停续",
+    "discovery": "养分改良",
+    "zero": "群体沉寂"
+  },
+  "gazette": "我们接入了 {gain} 区新领地。最初能感知 {start} 区，如今感知所及共 {end} 区。",
+  "account": "牛牛清点了连接。我们新增 {born} 人，现有 {pop} 人，还存着 {food} 粮。",
+  "expand": "我们的边界伸到了{place}。这次连接用去 {cost} 粮，外派 {sent} 人。",
+  "hunger": "我们还缺 {short} 粮。饥荒夺去了 {lost} 人。",
+  "advance": "我们记住了新的耕作方法。农业改良达 {level} 级，次年生效。",
+  "historian": {
+    "value": "连接与延续",
+    "readings": {
+      "founded": {
+        "verdict": "初次连接",
+        "text": "{pop} 人，{terrain}上一处首都。我们读到这里，便知道一个身体从何处开始。"
+      },
+      "gain": {
+        "verdict": "生长",
+        "text": "外派 {sent} 人，边界便伸到了{terrain}。从这里看，远去也是一种生长。"
+      },
+      "costly": {
+        "verdict": "带伤生长",
+        "text": "探路时，我们失去了 {lost} 处知觉。后来伸向{terrain}的那一部分，仍是我们。伤口和新生，记在同一页。"
+      },
+      "blocked": {
+        "verdict": "未能接入",
+        "text": "{terrain}仍在感知之外。没有连上的地方，就还算不得身体的一部分。"
+      },
+      "loss": {
+        "verdict": "断连",
+        "text": "有 {lost} 处知觉在{terrain}消失了。余下的连接要记住，那里曾是身体的一部分。"
+      },
+      "hunger": {
+        "verdict": "保全连接",
+        "text": "少了 {lost} 处连接，仍有 {pop} 人。只要还有知觉，身体就能记住这场饥饿。"
+      },
+      "last": {
+        "verdict": "静默",
+        "text": "最后一处知觉也熄了。从这里往后，谁还能说出「我们」？"
+      },
+      "discovery": {
+        "verdict": "记忆得续",
+        "text": "好在耕作的方法可以记住。等下一次播种，整个身体都能用上这段记忆。"
+      },
+      "growth": {
+        "verdict": "感知渐广",
+        "text": "又有 {born} 处知觉醒了。我们在同一片身体里，多了感知世界的地方。"
+      }
+    }
+  }
+}

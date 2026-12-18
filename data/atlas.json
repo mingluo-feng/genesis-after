@@ -1,0 +1,285 @@
+{
+  "source": "创世纪-以后 · 国家模拟参数",
+  "rules_version": "evolution-9",
+  "rules": {
+    "culture": {
+      "limit": 10,
+      "retreatReductionPerPoint": 5
+    },
+    "waters": {
+      "tech": 4,
+      "sourcePopulation": 40,
+      "expandFood": 20,
+      "extraRisk": 25,
+      "waterPolicyDiscount": 25,
+      "coastalDiscount": 10,
+      "workWeight": 0.5,
+      "withdrawalPriority": 4
+    },
+    "frontier": {
+      "graceYears": 5,
+      "coreRegions": 3,
+      "returnDelay": 4,
+      "holdYears": 3,
+      "populationPerRegion": 0.65,
+      "baseRisk": 5,
+      "neighborRisk": 5,
+      "distanceRisk": 2,
+      "overstretchRisk": 24,
+      "shortageRisk": 25,
+      "maxRisk": 60
+    },
+    "foodPerPop": 1,
+    "ruleLayers": [
+      10,
+      20,
+      30,
+      40,
+      50
+    ],
+    "techSteps": [
+      3,
+      3,
+      6,
+      9,
+      12,
+      15
+    ],
+    "techThresholds": [
+      3,
+      6,
+      12,
+      21,
+      33,
+      48
+    ],
+    "techOreCost": [
+      4,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "gestaltTechSteps": [
+      3,
+      3,
+      4,
+      5,
+      6,
+      6
+    ],
+    "gestaltTechThresholds": [
+      3,
+      6,
+      10,
+      15,
+      21,
+      27
+    ],
+    "gestaltTechOreCost": [
+      5,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "cultureShockBase": 50,
+    "cultureShockPerCiv": 1,
+    "cultureShockPerMerchant": 0.1,
+    "cultureShockRerollGap": 10,
+    "caravanMinPop": 2,
+    "caravanBaseSpeed": 5,
+    "caravanSpeedPerPop": -0.5,
+    "caravanCarryPerPop": 5,
+    "die": 10,
+    "autoFail": 10,
+    "autoSuccessAt": 10,
+    "exploreGuaranteedAt": 3,
+    "cost": {
+      "explore": {
+        "ap": 1,
+        "pop": 1
+      },
+      "expand": {
+        "ap": 1,
+        "pop": 1,
+        "food": 2
+      },
+      "invest": {
+        "ap": 0
+      }
+    },
+    "exploreRewardMultiplier": 2,
+    "faminePerPopLoss": 2,
+    "upgradeDice": 3,
+    "upgradeBonus": 1,
+    "STARTING_STOCK": {
+      "foodPerPop": 2,
+      "ore": 2,
+      "beast": 0
+    },
+    "defaultActionPoints": 2,
+    "regionalActions": {
+      "version": 2,
+      "partialPercent": 5,
+      "fullPercent": 15,
+      "fullMaterials": 2,
+      "maxBonus": 2
+    }
+  },
+  "terrain": {
+    "山地": {
+      "label": "山地",
+      "cap": 3,
+      "yield": {
+        "ore": 2
+      },
+      "foodPerUnit": 0.5
+    },
+    "平原": {
+      "label": "平原",
+      "cap": 3,
+      "yield": {
+        "food": 3
+      },
+      "foodPerUnit": 0,
+      "orePerUnit": 0.5
+    },
+    "森林": {
+      "label": "森林",
+      "cap": 2,
+      "yield": {
+        "food": 1,
+        "beast": 1
+      },
+      "foodPerUnit": 0
+    },
+    "水域": {
+      "label": "水域",
+      "cap": 2,
+      "yield": {
+        "food": 1,
+        "beast": 1
+      },
+      "foodPerUnit": 0,
+      "moveBonus": 1
+    }
+  },
+  "economy": {
+    "turns": 60,
+    "population": 3,
+    "limit": 5,
+    "plains": 2,
+    "mountains": 1,
+    "growthPerPerson": 2,
+    "reserveTurns": 1,
+    "storagePerPerson": 6,
+    "manualFood": 1,
+    "orePerTool": 0.5,
+    "discoveries": [
+      12,
+      36
+    ],
+    "foodPerDiscovery": 0.5,
+    "droughtStart": 31,
+    "droughtLength": 4,
+    "droughtPenalty": 2,
+    "routes": [
+      {
+        "name": "农业",
+        "shares": [
+          80,
+          20,
+          0
+        ]
+      },
+      {
+        "name": "研究",
+        "shares": [
+          40,
+          20,
+          40
+        ]
+      },
+      {
+        "name": "工业",
+        "shares": [
+          40,
+          60,
+          0
+        ]
+      },
+      {
+        "name": "工业转耕",
+        "shares": [
+          40,
+          60,
+          0
+        ],
+        "adapt": true
+      },
+      {
+        "name": "农业 43%",
+        "shares": [
+          43,
+          57,
+          0
+        ]
+      },
+      {
+        "name": "农业 45%",
+        "shares": [
+          45,
+          55,
+          0
+        ]
+      }
+    ],
+    "orePerResearch": 0.5,
+    "outputPerResearch": 1,
+    "efficiency": 1,
+    "recovery": [
+      75,
+      25,
+      0
+    ],
+    "transfer": 20,
+    "chart_colors": [
+      "#7fd1c1",
+      "#7ea6d8",
+      "#d98f80",
+      "#b79ade",
+      "#dcc07a"
+    ]
+  },
+  "start_spacing": 4,
+  "world_maps": {
+    "regional": {
+      "counts": [40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240],
+      "default_count": 160, "sea": 0, "hills": 58,
+      "presets": {
+        "云海": {},
+        "南海": {"sea": 14, "hills": 45, "regions": 180},
+        "重峦": {"sea": 4, "hills": 82, "regions": 200},
+        "苍原": {"sea": 2, "hills": 36, "regions": 240}
+      },
+      "mountain_share": 0.24, "forest_share": 0.40
+    }
+  },
+  "theme": {
+    "ink": "#0c1015",
+    "ink2": "#121820",
+    "ink3": "#1a222c",
+    "line": "#26313d",
+    "line_soft": "#1d2630",
+    "text": "#dde3ea",
+    "text_dim": "#8e9aa8",
+    "gold": "#d3ad5c",
+    "gold_dim": "#9c7f45",
+    "red": "#c96a55",
+    "green": "#6fae7c",
+    "blue": "#6f9bc4"
+  }
+}

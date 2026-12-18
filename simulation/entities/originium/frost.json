@@ -1,0 +1,12 @@
+{
+  "format": "entity-country-1",
+  "country": {"id":"frost","name":"霜眠","traits":["frost_bloom","landless","entity_narrative","objective_record"]},
+  "profile": {
+    "name": "霜眠",
+    "description": "一片不迁徙的霜花。地上结满白霜，才会再开一朵。",
+    "traits": []
+  },
+  "stats": {"pop": 0, "tech": 0, "rule": 0, "culture": 0},
+  "deposit": {"name": "白霜", "area": 3},
+  "birth": {"min_percent": 10, "cost": 600, "daily_at_full": 100}
+}

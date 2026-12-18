@@ -1,0 +1,23 @@
+{
+  "packs":[
+    {"species":{"reed":{"name":"苇民"},"lichen":{"name":"岩衣"}}},
+    {"countries":{"delta":{"name":"三汊乡"},"ridge":{"name":"石梁会"}}}
+  ],
+  "layout":{
+    "year":3,
+    "tiles":{
+      "west":{"owner":"delta","near":["ford"],"people":{"reed":5},"mix":{"reed":{"甲":3,"乙":2}},"food":8,"harvest":6},
+      "ford":{"owner":"delta","near":["west","east"],"people":{"reed":2,"lichen":1},"food":3,"harvest":3},
+      "east":{"owner":"ridge","near":["ford"],"people":{"lichen":4},"food":7,"harvest":2}
+    }
+  },
+  "options":{
+    "changes":[
+      {"kind":"birth","tile":"west","species":"reed","count":2,"mix":{"甲":1,"乙":1}},
+      {"kind":"death","tile":"east","species":"lichen","count":1},
+      {"kind":"ownership","tile":"ford","from":"delta","to":"ridge"}
+    ],
+    "moves":[{"from":"west","to":"ford","species":"reed","count":1,"mix":{"乙":1}}],
+    "end_year":true
+  }
+}

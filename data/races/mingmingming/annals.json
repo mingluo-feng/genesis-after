@@ -1,0 +1,63 @@
+{
+  "calendar": "列阵",
+  "origin": "头一回点名",
+  "titles": {
+    "found": "全体列阵",
+    "plain": "平原新界",
+    "mine": "挖到啦",
+    "water": "水域入图",
+    "frontier": "地图摊大点",
+    "pause": "研究暂歇",
+    "discovery": "田里有新办法",
+    "zero": "最后一次点名",
+    "mountain": "山那边也画上",
+    "forest": "林地入图",
+    "famine": "空下来的括号"
+  },
+  "gazette": "(･ω･)っ 国图从 {start} 区增至 {end} 区，共添 {gain} 区，外派 {sent} 人。",
+  "account": "(･ω･)人(･ω･) 新生 {born} 人，合计 {pop} 人，结存 {food} 粮。",
+  "expand": "(･ω･)っ 国图增列{place}，外派 {sent} 人，用粮 {cost}。",
+  "hunger": "(；ω；) 口粮缺 {short}，饥荒减员 {lost} 人。",
+  "advance": "(｀･ω･´)ゞ 农法改良达 {level} 级，来年施行。",
+  "historian": {
+    "value": "一个都别漏",
+    "readings": {
+      "founded": {
+        "verdict": "挤一挤",
+        "text": "(･ω･)人(･ω･) 初次在{terrain}列阵，共 {pop} 人，全体入册！"
+      },
+      "gain": {
+        "verdict": "画上去",
+        "text": "(･ω･)っ 国图添了{terrain}，名册也要记下外派的 {sent} 人。"
+      },
+      "costly": {
+        "verdict": "留两行",
+        "text": "(._. ) {terrain}入图。探路失去的 {lost} 人，另列一行。"
+      },
+      "blocked": {
+        "verdict": "还没圈上",
+        "text": "(￣︿￣) 拓地未成，国界照旧。"
+      },
+      "loss": {
+        "verdict": "先别擦",
+        "text": "(；ω；) 往{terrain}探路，折损 {lost} 人，空位保留。"
+      },
+      "hunger": {
+        "verdict": "空括号",
+        "text": "(；ω；) 口粮不足，名册少了 {lost} 人。"
+      },
+      "last": {
+        "verdict": "末次点名",
+        "text": "(._. ) 最后一次点名，在册人数为零。"
+      },
+      "discovery": {
+        "verdict": "等到明年",
+        "text": "(｀･ω･´)ゞ 农法已改良，来年生效。"
+      },
+      "growth": {
+        "verdict": "再挪一挪",
+        "text": "(･ω･)人(･ω･) 欢迎 {born} 位新面孔，全体 {pop} 人！"
+      }
+    }
+  }
+}

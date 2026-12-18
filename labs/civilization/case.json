@@ -1,0 +1,16 @@
+{
+  "year": 1,
+  "countries": {
+    "tuomatou": {"name":"托码头","ap":2,"rule":3,"tech":4,"culture":3},
+    "leviathan": {"name":"利维坦联合众国","ap":3,"rule":2,"tech":4,"culture":4}
+  },
+  "species": {
+    "group_a": {"name":"试验族甲"},
+    "group_b": {"name":"试验族乙"}
+  },
+  "tiles": {
+    "a": {"owner":"tuomatou","near":["b"],"people":{"group_a":6,"group_b":2},"food":4,"harvest":14},
+    "b": {"owner":"tuomatou","near":["a","c"],"people":{"group_a":3,"group_b":3},"food":1,"harvest":1},
+    "c": {"owner":"leviathan","near":["b"],"people":{"group_a":2,"group_b":4},"food":3,"harvest":6}
+  }
+}

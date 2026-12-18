@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "name": "春秋简牍",
+  "keywords": ["诸侯","王朝","宗族","史官","周礼","礼制","古国","君臣","农耕"],
+  "we": "吾邦",
+  "people": "民",
+  "lines": {
+    "annals.route": ["第 {start} 年，循「{preference}」之例，舍{alternative}而探{region}。至第 {year} 年，{region}入版图。"],
+    "founded": ["都于{terrain}，有民 {pop}，积粟 {food}。"],
+    "explore.success": ["往探{region}，得见{terrain}。","既察{region}，书其地曰{terrain}。"],
+    "explore.failure": ["探{terrain}，不克。"],
+    "expand.success": ["拓土于{terrain}，入版图。"],
+    "expand.failure": ["欲取{terrain}，未果。"],
+    "growth": ["岁增 {born} 口，凡 {after} 人。"],
+    "famine": ["岁饥，损 {lost} 口。"],
+    "famine.one": ["饥甚，惟余一人。"],
+    "famine.zero": ["粮绝，户籍遂空。"],
+    "overflow": ["廪溢，失粟 {food}。"],
+    "discovery": ["农法有进，期以明年。"],
+    "effective": ["始行新法。"],
+    "annals.found": ["{we}肇基于{terrain}，时有{people} {pop} 口。"],
+    "annals.frontier": ["初都{origin}，至第 {year} 年始辟新土。"],
+    "annals.retry": ["初探{terrain}不克，越 {years} 年，乃得其详。"],
+    "annals.effective": ["第 {start} 年成其法，第 {year} 年行之。"],
+    "annals.fallow": ["昔尽力于田而无获，后 {years} 年，粮绝人尽。"],
+    "annals.last": ["初有 {pop} 口。及第 {year} 年大饥，无一人存焉。"]
+  }
+}

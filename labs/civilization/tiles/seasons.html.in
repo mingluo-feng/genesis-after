@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雨落何时 · 四季地块对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#193936;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:34px 4%}header,section{border-top:1px solid #b9cac1;padding:18px 0}header{border-top:4px solid}
+.row,nav{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.row{justify-content:space-between}h1,h2,p{margin:0}h1{font:700 38px/1.6 SimSun,serif;letter-spacing:3px}h2{font-size:19px}small,footer,.muted{color:#536963;font-size:14px}b{color:#a14a2b}button,select{font:inherit;color:inherit;background:#fffef8;border:1px solid #b7c9c1;border-radius:5px;padding:6px 14px;cursor:pointer}button.active{color:white;background:#185551;border-color:#185551}select{min-width:110px}
+article{margin:14px 0;background:#fffef9;border:1px solid #d5d9cf;border-radius:9px;overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}th,td{padding:10px 16px;border-bottom:1px solid #eaeae2}th:first-child,td:first-child{text-align:left}th{font-size:14px;font-weight:400;color:#536963}tr:last-child td{border:none}tbody tr:hover{background:#f4f3e9}
+svg{display:block;width:100%;min-width:640px}.legend{font-weight:600}a{color:#185551}#story{background:#20514e;color:white;padding:10px 16px;border-radius:5px}.bar{height:9px;display:inline-block;background:#75b4a0;border-radius:2px;margin-right:10px}.key{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+</style>
+<main>
+<header><small>创世纪 · 演化局　 /　地块气候实验</small><div class="row"><h1>雨落何时</h1><nav id="maps"></nav></div>
+<p>每个地区每年的降雨总量和热度保持一致，只调整四季分配。均匀组每季占 25%，集中组有一季占 70%，其余三季各占 10%。</p></header>
+<section>
+<div class="row"><h2 id="headline"></h2><small>前 20 年均匀降雨，第 21 至 50 年分组比较</small></div>
+<article><table><thead><tr><th>降雨分配</th><th>每地百人年产粮</th><th>较均匀组</th><th>年均不足百粮地区</th><th>年均入海水量</th></tr></thead><tbody id="overview"></tbody></table></article>
+<p id="story"></p>
+</section>
+<section><div class="row"><h2>一块地的四季</h2><nav><label>地区　<select id="place"></select></label><button id="worst">看减产最多的地区</button></nav></div>
+<p class="muted" id="caption"></p>
+<article><svg id="chart" viewBox="0 0 960 255" role="img" aria-label="每个方案在春夏秋冬季末的平均土壤水深"></svg></article>
+<article><table><thead><tr><th>降雨分配</th><th>春末</th><th>夏末</th><th>秋末</th><th>冬末</th><th>年径流折深</th><th>植被覆盖</th><th>百人年产粮</th><th>不足百粮年数</th></tr></thead><tbody id="local"></tbody></table></article>
+<p class="muted">水深单位为毫米。地块径流包含过境水，跨区来水年末统一入账。虚线为试算用的作物水分阈值。冬末存水可留到次年。</p>
+</section>
+<footer>每地用 100 人、空仓、无工程与技能的副本预估产粮，按春夏秋三季的水分满足度平均。年度蒸散需求暂按春 20%、夏 40%、秋 30%、冬 10% 划分。入海水量单位为毫米乘地图像素。不同地图的地区数量与面积不同。<a href="seasons.csv">下载逐年水账</a></footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),fmt=(x,k=1)=>x.toLocaleString('zh-CN',{minimumFractionDigits:k,maximumFractionDigits:k})
+const colors=['#174e55','#75a143','#c56a32','#9671a1','#4a95c7']
+let sample,most
+function show(i){
+ sample=data.cases[i]
+ const runs=sample.runs,base=runs[0],places=Object.keys(base.sites).sort((a,b)=>a.localeCompare(b,'zh-CN'))
+ $('maps').replaceChildren(...data.cases.map((c,j)=>{const b=document.createElement('button');b.className=i===j?'active':'';b.textContent=c.seed;b.onclick=()=>show(j);return b}))
+ $('headline').textContent=sample.seed+' · '+sample.count+' 个地区的年均结果'
+ $('overview').innerHTML=runs.map((r,j)=>'<tr><td>'+key(j)+r.name+'</td><td><span class="bar" style="width:'+r.food*.75+'px"></span>'+fmt(r.food)+'</td><td>'+(j?((r.food>base.food?'+':'')+fmt(100*(r.food/base.food-1))+'%'):'—')+'</td><td>'+fmt(r.short)+'</td><td>'+fmt(r.sea,0)+'</td></tr>').join('')
+ const low=runs.slice(1).sort((a,b)=>a.food-b.food)[0]
+ most=places.slice().sort((a,b)=>(base.sites[b].harvest-low.sites[b].harvest)-(base.sites[a].harvest-low.sites[a].harvest))[0]
+ const count=places.filter(t=>low.sites[t].harvest<base.sites[t].harvest).length
+ $('story').textContent=low.name+'时，'+count+' 个地区的平均产粮低于均匀组。差距最大的减产地区是'+most+'，百人年产粮从 '+fmt(base.sites[most].harvest)+' 降到 '+fmt(low.sites[most].harvest)+'。'
+ $('place').replaceChildren(...places.map(p=>new Option(p,p)))
+ $('worst').onclick=()=>{$('place').value=most;details()};$('worst').click()
+}
+function key(j){return '<span class="key" style="background:'+colors[j]+'"></span>'}
+function details(){
+ const place=$('place').value, rows=sample.runs.map(r=>r.sites[place])
+ $('caption').textContent=place+'　五组年均降雨均为 '+fmt(rows[0].rain)+' 毫米。下图为 30 年平均季末土壤水深。'
+ const max=Math.ceil(Math.max(110,...rows.flatMap(r=>r.water))/40)*40,y=v=>210-184*v/max
+ let s=''
+ for(let j=0;j<=4;j++){let v=max*j/4;s+='<path d="M55 '+y(v)+'H940" stroke="#e1e6dc"/><text x="46" y="'+(y(v)+5)+'" text-anchor="end" fill="#536963">'+v+'</text>'}
+ for(let i=0;i<4;i++){
+  const x=165+220*i
+  s+='<text x="'+x+'" y="238" text-anchor="middle" fill="#193936">'+['春','夏','秋','冬'][i]+'</text>'
+  rows.forEach((r,j)=>{const v=r.water[i];s+='<rect x="'+(x-73+30*j)+'" y="'+y(v)+'" width="26" height="'+(210-y(v))+'" fill="'+colors[j]+'" rx="2"><title>'+sample.runs[j].name+' '+fmt(v)+' mm</title></rect>'})
+ }
+ $('chart').innerHTML=s+'<path d="M55 '+y(90)+'H940" stroke="#ad4930" stroke-width="1.5" stroke-dasharray="5 4"/>'
+ $('local').innerHTML=rows.map((r,j)=>'<tr><td>'+key(j)+sample.runs[j].name+'</td>'+r.water.concat(r.runoff).map(v=>'<td>'+fmt(v)+'</td>').join('')+'<td>'+fmt(r.cover)+'%</td><td><b>'+fmt(r.harvest)+'</b></td><td>'+r.short+' / '+data.years+'</td></tr>').join('')
+}
+$('place').onchange=details;show(0)
+</script>
+</html>

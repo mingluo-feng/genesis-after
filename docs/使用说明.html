@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>创世纪-以后 · 使用说明</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:5em}body{margin:0;background:#f6f5ef;color:#1d3539;font:17px/1.9 "Microsoft YaHei",sans-serif}
+main,nav div{max-width:930px;margin:auto;padding:0 5%}nav{position:sticky;top:0;background:#0b2731;z-index:1}
+nav div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 16px}nav a{color:#bcf1e2;text-decoration:none;padding:10px 0;font-size:15px}nav a:hover{text-decoration:underline}
+main{padding-bottom:4em}h1,h2{font-family:"Songti SC",SimSun,serif;line-height:1.4}h1{margin:1.5em 0 .5em;font-size:clamp(27px,5vw,44px)}
+h2{margin-top:2em;padding-top:.8em;border-top:1px solid #90b6b3;color:#0d6059;font-size:1.5em}figure{margin:1.5em 0}img{width:100%;display:block;border-radius:6px}figcaption{color:#4b6667;text-align:center;font-size:.88em;margin-top:.45em}
+strong{color:#005e56}code{padding:.1em .25em;background:#e1ebe6;overflow-wrap:anywhere}li{margin-bottom:.55em}ol,ul{padding-left:1.4em}
+table{border-collapse:collapse;background:#fff;width:100%;font-size:.94em}td,th{padding:.6em;border-bottom:1px solid #d1ded8;text-align:left}td:first-child{width:22%}th{color:white;background:#205558}
+@media(max-width:560px){nav{position:static}body{font-size:16px}main{padding-inline:16px}td{overflow-wrap:anywhere}}
+@media print{nav{display:none}body{background:white;font-size:11pt}figure,tr{break-inside:avoid}h2{break-after:avoid}img{max-height:14cm;object-fit:contain}}
+</style></head><body><nav><div><a href="#s1">开局</a><a href="#s2">观战与保存</a><a href="#s3">建立国家</a><a href="#s4">绘制地图</a><a href="#s5">分享</a><a href="#s6">常见问题</a></div></nav><main><h1>创世纪-以后 · 使用说明</h1>
+<p><strong>先看一个世界自己跑五年，再改一条规则，看看第六年有什么不同。</strong> 游戏按地区和居民群体演算人口、生产与迁徙。你可以旁观所有国家，也可以挑一个亲自执政。</p>
+<h2 id="s1">01　第一次开局</h2>
+<ol>
+<li>下载 <strong>Windows 64 位压缩包</strong>，完整解压到新文件夹。双击 <strong>创世纪-以后.exe</strong>。同名的 <code>.pck</code>、<code>assets</code> 和 <code>data</code> 要留在旁边，无需安装 Godot。</li>
+<li>点 <strong>开始演化</strong>，在「凡世诸界」选择「月影之森」，点「设置开局」。这张图已配好五个国家和出发地。</li>
+<li>在总览核对参演国家，点右下角「进入世界」。进入时处于暂停状态。按 <strong>空格</strong> 播放或暂停，暂停时按 <strong>→</strong> 推进一年。</li>
+</ol>
+<figure><a href="guide/worlds.png"><img alt="在凡世诸界选择世界，再点右下方的设置开局" src="guide/worlds.png"/></a><figcaption>在凡世诸界选择世界，再点右下方的设置开局</figcaption></figure>
+<p><strong>也可以按你想看的现象选世界。</strong></p>
+<table>
+<thead>
+<tr>
+<th>世界</th>
+<th>第一局可以观察什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>月影之森</td>
+<td>选银月王庭，看看月精灵怎样利用月华。</td>
+</tr>
+<tr>
+<td>云海洞天</td>
+<td>找到先天灵族聚居地，观察灵气、修为和劳力。</td>
+</tr>
+<tr>
+<td>熔火原野</td>
+<td>比较绒火群和其他居民在熔岩区的生存情况。</td>
+</tr>
+<tr>
+<td>铜海机境</td>
+<td>看看能补充的电能和有限的金属，哪一种先限制发展。</td>
+</tr>
+<tr>
+<td>无名之地</td>
+<td>在开局页点「选入 5 国」，也可在「国家」页单独勾选失控源石，观察晶簇扩散。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s2">02　读地图、接管与存档</h2>
+<ul>
+<li><strong>看人和粮。</strong> 点地图上的地区查居民、库存和收支。点左侧国徽查国家人口与产业。人口下降时，先看当地缺粮、环境适应和迁徙记录。</li>
+<li><strong>查一件事的来龙去脉。</strong> 从右侧「史书」进入国史，点「查阅出处」回看当年的记录。拖动底部时间轴，可以回看以前的年份。</li>
+<li><strong>自己当一回执政者。</strong> 开局时在「国家」页选有领土的国家，设为本国，选择「首年亲政」。执行行动后点「结束本年」继续手操，也可「结算并交还 AI」。</li>
+<li><strong>保留两种结果。</strong> 回看过去时点「从此年分支」，选择是否沿用骰序。原时间线会保留，新分支也要单独保存。</li>
+</ul>
+<figure><a href="guide/year.png"><img alt="左侧选择国家，顶部控制播放速度，底部时间轴回看历史" src="guide/year.png"/></a><figcaption>左侧选择国家，顶部控制播放速度，底部时间轴回看历史</figcaption></figure>
+<p><strong>离开前手动保存对局。</strong> 下次从首页继续，或在对应世界中读取存档。保存工坊作品只会保存创作设定，演化进度需要在对局中保存。</p>
+<h2 id="s3">03　给一个国家配两种居民</h2>
+<p>进入「创始工坊」。世界库管理整套世界，其余七个库分别保存基础地块、地图、种族、国家、通用实体、通用特性和文风。先从随附作品试手，想保留原作时点「在此基础上新建」。</p>
+<figure><a href="guide/workshop.png"><img alt="创始工坊的八个入口" src="guide/workshop.png"/></a><figcaption>创始工坊的八个入口</figcaption></figure>
+<ol>
+<li>在 <strong>国家库 → 新建国家</strong> 填好国名。进入「种族」，点「从种族库选择」。按住 Ctrl 选中人类和矮人，点「加入本国」。</li>
+<li>在右侧调整比例，例如人类 60%、矮人 40%。核对合计为 100%，再在「属性」页设置开局人口。若总人口是 300 人，开局就有 180 名人类和 120 名矮人。</li>
+<li>想临时创作一个种族，可以在选择页直接新建。需要新特性时还能再进入特性编辑。确认后逐层返回，之前填好的国家资料会保留。「仅用于本次草稿」只带回当前作品，「保存到库并选用」还会留下独立的本地作品。</li>
+<li>在「确认保存」核对居民、初值和国策，保存国家。进 <strong>世界库 → 在此基础上新建</strong>，在世界总览点「从库中导入」，选择该国。保存世界，在开局页勾选它参演。</li>
+</ol>
+<figure><a href="guide/country.png"><img alt="国家编辑器的种族页。上方可以从种族库选择或新建，右侧调整人口比例" src="guide/country.png"/></a><figcaption>国家编辑器的种族页。上方可以从种族库选择或新建，右侧调整人口比例</figcaption></figure>
+<p>如果把依赖灵石的居民带到没有灵石的世界，先看当地能否供应它的需求。缺少合适的环境，居民可能会衰退。你可以补充资源地块，或保留这个条件做对照。</p>
+<h2 id="s4">04　从空白开始做一张地图</h2>
+<p>点 <strong>创始工坊 → 地图库 → 新建完整地图</strong>。不用先建国家或世界。</p>
+<ol>
+<li><strong>地块配置与底图</strong>　从基础地块库选择现成地块，也可以直接新建。先用两种地块，分好地区数和面积。</li>
+<li><strong>空间配置</strong>　设置地图空间与分区，检查各组能否放下。</li>
+<li><strong>分布规律</strong>　设置哪些地块靠近彼此，哪些需要分开。第一次试做可以先保留默认值。</li>
+<li><strong>生成地图与预览</strong>　生成后切换地貌和区域查看结果。满意后点「保存到地图库」。下次选中作品点「继续制图」，可以回到制作步骤。</li>
+</ol>
+<figure><a href="guide/map.png"><img alt="生成后的地图预览。右下角可保存到地图库" src="guide/map.png"/></a><figcaption>生成后的地图预览。右下角可保存到地图库</figcaption></figure>
+<p>保存完整地图会同时保留定稿和相应制作方案。要比较两种布局，先在此基础上新建一份，再换种子重新生成。世界中的专题和图层随世界保存。</p>
+<h2 id="s5">05　把作品发给朋友</h2>
+<table>
+<thead>
+<tr>
+<th>想分享什么</th>
+<th>发送方</th>
+<th>接收方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一个国家或一批素材</td>
+<td>在对应库选中作品，点「导出」保存 JSON 文件。</td>
+<td>在同一个库点「导入」，核对预览后导入所选。</td>
+</tr>
+<tr>
+<td>完整世界</td>
+<td>在世界总览点「导出世界包」，保存 <code>.world</code> 文件。</td>
+<td>在「凡世诸界」点「导入世界」。</td>
+</tr>
+<tr>
+<td>世界里的部分素材</td>
+<td>可以直接分享世界包。</td>
+<td>在世界库选中该世界，点「提取素材」，只选自己需要的内容。</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="guide/library.png"><img alt="世界库的提取素材入口，以及在此基础上新建、导入和导出按钮" src="guide/library.png"/></a><figcaption>世界库的提取素材入口，以及在此基础上新建、导入和导出按钮</figcaption></figure>
+<p><strong>工坊是这台电脑上的个人作品库。</strong> 导入的世界自带一套独立定义，里面的国家、种族和地块不会自动散入本地各库。随游戏附送的演示素材可以直接使用。分享世界时请另行保留自己的进度存档。</p>
+<h2 id="s6">06　更新与常见问题</h2>
+<ul>
+<li><strong>更新前怎么备份？</strong> 退出游戏，按 Win + R，输入 <code>%APPDATA%\GenesisEvolution9</code>，复制整个文件夹。新版解压到新目录，按需迁移自己的 <code>mods</code>。更早规则的存档和回放请保留相应版本查看。</li>
+<li><strong>打开后缺少资源？</strong> 检查是否直接在压缩包里运行，或只拿出了 EXE。重新完整解压，再从游戏文件夹内启动。</li>
+<li><strong>怎样查看靠下的选项？</strong> 在国家编辑器的「属性」或「决策与特性」页，将鼠标移到中间的表单上，向下滚动滚轮或拖动右侧的滚动条。「上一步」和「下一步」会留在窗口底部。</li>
+<li><strong>找不到导入的种族？</strong> 先看它是否只在某个世界中。若要在其他作品里复用，从世界库提取一份即可。</li>
+</ul>
+</main></body></html>

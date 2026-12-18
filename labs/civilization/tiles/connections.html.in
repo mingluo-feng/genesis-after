@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地块百年对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#193a34;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1170px;margin:auto;padding:30px 24px}header{border-top:4px solid #16473d;padding-top:17px}
+h1,h2,p{margin:0}h1{font:40px/1.7 "SimSun",serif;letter-spacing:.09em}h2{font-size:21px}small,.note{color:#506964;font-size:13px}
+.row,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}
+section{margin-top:22px;border-top:1px solid #c3ccc1;padding-top:16px}
+button,select{font:inherit;color:inherit;background:#fffef9;padding:5px 11px;border:1px solid #afc2b7;border-radius:5px;cursor:pointer}
+button.on{color:white;background:#174a40;border-color:#174a40}button:hover,select:hover{border-color:#174a40}
+.paper{background:#fffef9;border:1px solid #d4dccf;border-radius:8px;margin:12px 0;overflow-x:auto}
+svg{width:100%;min-width:660px;display:block}svg text{font:13px "Microsoft YaHei",sans-serif;fill:#46605a}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:7px 11px;border-bottom:1px solid #e4e8dd}tr:last-child td{border:0}
+th{font-size:13px;color:#4a635c;font-weight:normal;background:#f9faf4}td:first-child,th:first-child{text-align:left}
+td:nth-child(5){font-weight:700}tbody tr:hover{background:#f4f4e7}tbody tr:nth-child(5){border-top:2px solid #97b1a9}
+#one{border-left:6px solid #15716b}#two{border-left:6px solid #bc5b1c}
+#summary{background:#164a42;color:#fffef9;border-radius:6px;padding:12px 17px;margin-top:10px}
+a{color:#236759}input{accent-color:#15716b;flex:1;min-width:180px}
+#ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;margin:14px 0}
+article{background:#fffef9;border-radius:8px;padding:14px 17px;border:1px solid #d4dccf}
+h3{margin:0 0 8px}article p{margin:4px 0}.dim{color:#526d65;font-size:13px}button:disabled{opacity:.55;cursor:default}
+@media(max-width:680px){main{padding:14px}h1{font-size:32px}h2{font-size:19px}button,select{font-size:14px}}
+</style>
+<main>
+<header><div class="row"><small id="tag"></small><small id="seed"></small></div>
+<h1 id="title"></h1><p id="intro"></p></header>
+<section>
+<div class="row"><h2>八组百年对照</h2><small>第 101 至 200 年 · 500 人起步</small></div>
+<div class="paper"><table id="totals"></table></div>
+<p class="note">前三列地名对应各地末年人口。粮食、缺粮和迁移按百年累计，跨境人次包含在迁移人次中。缺粮随人口规模变化，比较时请一并看人口。地块之间仅在国内调粮。</p>
+<div id="summary"></div>
+</section>
+<section>
+<div class="row"><h2>逐地比较</h2><div class="controls" id="places"></div></div>
+<div class="row" style="margin-top:12px"><div class="controls"><select aria-label="甲方案" id="one"></select><span>与</span><select aria-label="乙方案" id="two"></select></div><select aria-label="走势指标" id="metric"></select></div>
+<div class="paper"><svg id="chart" role="img" aria-label="两组逐年对照" viewBox="0 0 1000 245"></svg></div>
+<div class="row"><b id="year"></b><input aria-label="年份" type="range" id="time" min="0" max="99"><button id="initial">首年</button><button id="ship">首次调粮</button><button id="border">首次跨境</button><button id="last">末年</button></div>
+<div class="paper"><table id="detail"></table></div>
+<h2>当年三地往来</h2>
+<div id="ledger"></div>
+<p class="note">先结算当年收获、调粮和消费，再按生死变动后的人口重算口粮与迁入空间。年内迁移不会改写已消费的粮食。事件编号需结合方案和年份查看。</p>
+</section>
+<section><h2 id="lens"></h2><div class="paper"><table id="other"></table></div>
+<p class="note" id="limit"></p><a id="csv" download>下载逐年地块账本</a>
+</section></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),n=v=>v.toLocaleString('zh-CN'),sum=(arr,k)=>arr.reduce((s,r)=>s+r[k],0);
+const {cases:cases,sites,places}=data,policy=data.stage==='institutions',colors=['#15716b','#bc5b1c'];
+$('tag').textContent='创世纪 · 演化局　 /　 地块试算　 '+(policy?'05':'04');
+$('seed').textContent=data.seed+' · '+data.version+' · 2 国 3 地';
+document.title=$('title').textContent=policy?'跨境准入与山地耕作':'粮食和人口往哪里去';
+$('intro').textContent=policy?'各组均允许国内迁移，固定四成工业。禁入组只关闭两国的跨境准入。无梯田组仅移除矮人的“凿岩梯田”技能，初始居民与地形相同。':'金原和榆峰同属托码头，澄渡属于利维坦。固定组维持四成工业，回田组在任一有人地区年初存粮不足上年口粮需求时，全国暂停工业一年。';
+const summary=cases.map(c=>{
+ const rows=c.lines.flatMap(l=>Object.values(l.tiles)),last=sites.map(t=>c.lines.at(-1).tiles[t]);
+ return [c.name,...last.map(r=>r.end_pop),sum(last,'end_pop'),sum(rows,'shortage'),sum(rows,'sent'),sum(rows,'received'),sum(rows,'loss'),sum(rows,'arrivals'),sum(c.lines,'cross')];
+});
+function table(id,heads,rows){
+ const el=$(id);el.replaceChildren();const h=el.createTHead().insertRow();
+ for(const title of heads){const th=document.createElement('th');th.textContent=title;h.append(th)}
+ const body=el.createTBody();
+ for(const row of rows){const tr=body.insertRow();for(const v of row)tr.insertCell().textContent=typeof v==='number'?n(v):v}
+}
+table('totals',['方案',...sites,'总人口','缺粮','发粮','收粮','损耗','迁移人次','跨境人次'],summary);
+$('summary').textContent=policy?'允许调粮、保留梯田技能时，跨境准入组有 '+summary[4][10]+' 人次跨境，末年三地共 '+summary[4][4]+' 人。禁止跨境组同期有 '+summary[6][9]+' 人次国内迁移，末年共 '+summary[6][4]+' 人。':'固定四成工业时，金原在不流动组末年有 '+summary[0][1]+' 人，只调粮组有 '+summary[2][1]+' 人，同时开放调粮和迁移后有 '+summary[3][1]+' 人。';
+let site=sites[0];
+for(const t of sites){const el=document.createElement('button');el.textContent=t+' · '+places[t].kind;el.onclick=()=>{site=t;update()};$('places').append(el)}
+for(const id of ['one','two'])cases.forEach((c,i)=>$(id).add(new Option(c.name,i)));
+$('one').value=policy?4:2;$('two').value=policy?6:3;
+const metrics={end_pop:'年末人口',harvest:'产粮',potential:'潜在产量',need:'口粮需求',shortage:'缺粮',food:'年末存粮',sent:'发粮',received:'收粮',loss:'运输损耗',arrivals:'迁入',departures:'迁出',dwarves:'矮人人数',road_before:'年初道路等级',soil:'地力',cover:'植被覆盖率 (%)',industry:'工业用工',farmers:'农业用工',births:'出生',deaths:'死亡'};
+for(const k in metrics)$('metric').add(new Option(metrics[k],k));
+function update(){
+ const m=$('metric').value,i=+$('time').value,cs=['one','two'].map(id=>cases[+$(id).value]);
+ Array.from($('places').children).forEach((el,j)=>el.classList.toggle('on',sites[j]===site));
+ const series=cs.map(c=>c.lines.map(l=>l.tiles[site])),val=r=>r[m]/(m==='cover'?10:1);
+ const high=4*Math.ceil(Math.max(1,...series.flat().map(val))/4);
+ const x=j=>58+901*j/(data.years-1),y=v=>210-178*v/high;
+ let html='';
+ for(let j=0;j<5;j++){
+  const v=high*j/4;
+  html+='<path d="M58 '+y(v)+'H959" stroke="#dee6de"/><text text-anchor="end" x="48" y="'+(y(v)+5)+'">'+v+'</text>';
+ }
+ for(const j of [0,9,19,29,39,49,59,69,79,89,99])html+='<text text-anchor="middle" x="'+x(j)+'" y="233">'+(data.start+j)+'</text>';
+ html+='<path d="M'+x(i)+' 25V210" stroke="#58776d" stroke-dasharray="4 4"/>';
+ series.forEach((rows,j)=>{
+  const d=rows.map((r,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(val(r)).toFixed(1)).join('');
+  html+='<path d="'+d+'" stroke="'+colors[j]+'" stroke-width="2.7" stroke-dasharray="'+(j?'8 4':'none')+'" fill="none"/><circle cx="'+x(i)+'" cy="'+y(val(rows[i]))+'" r="4" fill="'+colors[j]+'"/>';
+ });
+ $('chart').innerHTML=html;
+ $('year').textContent='第 '+(data.start+i)+' 年';
+ for(const id of ['ship','border']){
+  const k=cs[0].lines.findIndex((l,j)=>cs.some(c=>id==='ship'?c.lines[j].shipments.length:c.lines[j].cross));
+  $(id).disabled=k<0;$(id).onclick=()=>jump(k);
+ }
+ table('detail',[site,metrics[m],'年初人口','出生','死亡','迁入','迁出','产粮','收粮','发粮','缺粮','存粮'],series.map((rows,j)=>{
+  const r=rows[i];return [cs[j].name,val(r),r.start_pop,r.births,r.deaths,r.arrivals,r.departures,r.harvest,r.received,r.sent,r.shortage,r.food];
+ }));
+ $('ledger').replaceChildren();
+ cs.forEach((c,j)=>{
+  const line=c.lines[i],el=document.createElement('article'),title=document.createElement('h3');
+  title.textContent=c.name;title.style.color=colors[j];el.append(title);
+  function add(s,dim=false){const p=document.createElement('p');p.textContent=s;if(dim)p.className='dim';el.append(p)}
+  if(!line.shipments.length)add('当年没有调粮。');
+  for(const d of line.shipments){
+   add(d.from+' → '+d.to+'　发 '+d.sent+' 粮，收 '+d.received+' 粮，损耗 '+d.loss);
+   add('入境道路 '+d.road+' 级 · 路段费率 '+d.rate+'% · '+d.id,true);
+  }
+  if(!line.moves.length)add('当年没有迁移。');
+  for(const d of line.moves){
+   add(d.from+' → '+d.to+'　'+d.count+' 人'+(d.border?'跨境迁移':'国内迁移')+' · '+d.species);
+   add(d.id+'　'+d.sources.join(' / '),true);
+  }
+  $('ledger').append(el);
+ });
+}
+function jump(i){$('time').value=i;update()}
+for(const id of ['one','two','metric','time'])$(id).oninput=update;
+$('last').onclick=()=>jump(data.years-1);$('initial').onclick=()=>jump(0);
+if(policy){
+ $('lens').textContent='单独看凿岩梯田的影响';
+ table('other',['保持相同的条件','金原首年产粮','金原末年人口','百年累计缺粮（三地）','三地末年总人口'],[0,2,4,6].map(i=>{
+  const pair=fn=>[i+1,i].map(j=>n(fn(j))).join(' → ');
+  return [cases[i].name.split(' · ').slice(0,2).join(' · '),pair(j=>cases[j].lines[0].tiles[sites[0]].harvest),pair(j=>summary[j][1]),pair(j=>summary[j][5]),pair(j=>summary[j][4])];
+ }));
+ $('limit').textContent='每格从无梯田到有梯田。初始金原有 '+places[sites[0]].people.dwarf+' 名矮人，仅改变这一项技能。百年结果还受生死、移民和粮食分配的影响。';
+}else{
+ $('lens').textContent='道路节省了多少粮食';
+ table('other',['调粮方案','实际收粮','无路试算收粮','实际损耗','无路试算损耗','损耗差额'],[2,3,6,7].map(i=>{
+  const c=cases[i],s=summary[i],lost=sum(c.lines,'bare_loss');
+  return [c.name,s[7],sum(c.lines,'bare_received'),s[8],lost,lost-s[8]];
+ }));
+ $('limit').textContent='按每年实际调粮前的供需，移除道路减损重算当年运输，随后丢弃试算结果。差额只计运粮损耗，未扣施工用工和养路物料。';
+}
+$('csv').href=data.stage+'.csv';jump(policy?36:5);
+</script></html>

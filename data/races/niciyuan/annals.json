@@ -1,0 +1,60 @@
+{
+  "calendar": "开帖",
+  "origin": "首帖发布",
+  "titles": {
+    "found": "建国首帖",
+    "plain": "平原连占",
+    "mine": "挖矿开张",
+    "water": "进军水域",
+    "frontier": "连年开图",
+    "pause": "研究断更",
+    "discovery": "农技升级",
+    "zero": "全员离线"
+  },
+  "gazette": "这段历史只看人口就亏了。翻翻地图，从 {start} 区到 {end} 区，足足多了 {gain} 区。",
+  "account": "年终盘点来了。新生 {born} 人，余粮 {food}，人口 {pop}。",
+  "expand": "新地到手！{place}，花了 {cost} 粮，派了 {sent} 人。",
+  "hunger": "这条置顶。粮食还差 {short}，饥荒减员 {lost} 人。",
+  "advance": "这次真升级了。农业改良达 {level} 级，明年才生效，别把今年的收成算进去。",
+  "historian": {
+    "value": "声望与承认",
+    "readings": {
+      "founded": {
+        "verdict": "首帖留名",
+        "text": "建都{terrain}，登记 {pop} 人。开国首帖长期置顶。"
+      },
+      "gain": {
+        "verdict": "值得置顶",
+        "text": "{terrain}列入版图，外派 {sent} 人的记录随图公布。"
+      },
+      "costly": {
+        "verdict": "置顶有异议",
+        "text": "拓地战报与折损记录一并置顶，探路共折 {lost} 人。"
+      },
+      "blocked": {
+        "verdict": "别急着删帖",
+        "text": "{terrain}拓地未成，保留本次记录，供后续更新时对照。"
+      },
+      "loss": {
+        "verdict": "请留原帖",
+        "text": "本次探路折损 {lost} 人，日后更新请保留原帖。"
+      },
+      "hunger": {
+        "verdict": "这条该置顶",
+        "text": "口粮缺 {short}，饥荒减员 {lost} 人。本条优先置顶。"
+      },
+      "last": {
+        "verdict": "无人回帖",
+        "text": "本期口粮尚缺 {short}，本国在册人数已为零。"
+      },
+      "discovery": {
+        "verdict": "更新置顶",
+        "text": "农法升至 {level} 级，本次先发公告，来年再核对收成。"
+      },
+      "growth": {
+        "verdict": "新人入帖",
+        "text": "新增 {born} 人，名册已同步更新。"
+      }
+    }
+  }
+}

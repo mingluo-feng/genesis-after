@@ -1,0 +1,36 @@
+{
+  "format": "tile-laws-7",
+  "actions": [
+    {"name":"落沙","effects":[
+      {"op":"转移", "src":"A.沙粒", "dst":"B.沙粒", "amount":"A.沙粒 * 0.2", "ratio":1}
+    ]}
+  ],
+  "outputs": {},
+  "groups": [{"name":"风沙","enabled":true}],
+  "space": {},
+  "views": [{"name":"沙粒转移","layout":"关系网","layers":[
+    {"mode":"属性","value":"沙粒","kind":"全部","via":"","period":"当前","palette":"金橙","opacity":100,"enabled":true,"auto":true,"low":0,"high":100},
+    {"mode":"实际转移","value":"风沙","kind":"全部","via":"","period":"当前","palette":"湖蓝","opacity":100,"enabled":true,"auto":true,"low":0,"high":100}
+  ]}],
+  "time_unit": "年",
+  "species": [{"name":"基线","values":{"沙粒":0}}],
+  "name": "沙尘暴与盆地",
+  "fields": [
+    {"name":"沙粒", "mode":"守恒量", "unit":"份"}
+  ],
+  "objects": [
+    {"name":"沙尘暴", "kind":"气象", "values":{"沙粒":95}},
+    {"name":"盆地", "kind":"地块", "values":{"沙粒":0}}
+  ],
+  "links": [
+    {"name":"途经", "from":"沙尘暴", "to":"盆地"}
+  ],
+  "rules": [
+    {
+      "name":"沉积", "enabled":true, "every":1,
+      "via":"途经", "a":"气象", "b":"地块",
+      "when":[{"left":"A.沙粒", "op":">", "right":"0"}],
+      "effects":[{"op":"组合","action":"落沙"}]
+    }
+  ]
+}

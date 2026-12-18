@@ -1,0 +1,18 @@
+{
+  "window": 10,
+  "baseline": 5,
+  "deviation_percent": 50,
+  "minimum_change": 2,
+  "run": 5,
+  "decline_percent": 25,
+  "recovery_years": 2,
+  "legacy_years": 10,
+  "weights": {
+    "turn": 35,
+    "record": 20,
+    "anomaly": 20,
+    "continuity": 20,
+    "recovery": 30,
+    "legacy": 30
+  }
+}

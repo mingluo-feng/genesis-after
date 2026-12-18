@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "name": "潮汐航记",
+  "keywords": ["海上","海洋","潮汐","深海","航行","船队","海岛","水手","鲸"],
+  "we": "我们",
+  "people": "同行者",
+  "lines": {
+    "annals.route": ["若不依「{preference}」，那年我们会去{alternative}。第 {start} 年探过的{region}，在第 {year} 年归入了我们的海图。"],
+    "founded": ["{region}，{terrain}。海图上从此有了故乡。", "若问归处，就指给他看{region}。"],
+    "explore.success": ["记下方位 {region}。那边是{terrain}。","{terrain}已入图。下一程往哪边？"],
+    "explore.failure": ["这一趟没能把{region}探清。"],
+    "expand.success": ["{we}的疆界又向{terrain}伸去一程。"],
+    "expand.failure": ["{region} 仍在界线之外。"],
+    "growth": ["再点一次名，有 {after} 位{people}了。"],
+    "famine": ["口粮还差 {short}。又有 {lost} 个名字不能再应声。"],
+    "famine.one": ["点名的和答到的，成了同一个人。"],
+    "famine.zero": ["潮水照旧往还，已无人应声。"],
+    "overflow": ["仓满，损粮 {food}。"],
+    "discovery": ["先把新农法记下，来年再用。"],
+    "effective": ["第 {level} 级农法，从今年起算。"],
+    "annals.found": ["第一张图上只有一个家，在{region}的{terrain}。"],
+    "annals.frontier": ["从{origin}起笔，直到第 {year} 年，才把第一片新领地绘进家国的轮廓。"],
+    "annals.retry": ["海图上 {region} 那一处，悬了 {years} 年，终于填上了“{terrain}”。"],
+    "annals.effective": ["第 {start} 年写下的新农法，在第 {year} 年走出了纸页。"],
+    "annals.fallow": ["那一年，所有的力气都花在耕作上，没收下一粒粮。又过 {years} 年，点名时再无人应答。"],
+    "annals.last": ["最初有 {pop} 人以{origin}为家。第 {year} 年，口粮还差 {short}，航记至此而止。"]
+  }
+}

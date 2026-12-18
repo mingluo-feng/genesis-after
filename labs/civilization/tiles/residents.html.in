@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定居百年 · 地块试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3ea;color:#1a3934;font:15px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:30px 24px}header{border-top:4px solid #173c36;padding-top:16px}
+h1,h2,p{margin:0}h1{font:42px/1.7 "SimSun",serif;letter-spacing:.12em}h2{font-size:21px}small,.note{color:#506964;font-size:13px}
+.row,.controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row{justify-content:space-between}
+section{margin-top:22px;border-top:1px solid #c3ccc1;padding-top:16px}
+button,select{font:inherit;color:inherit;background:#fffef9;padding:5px 11px;border:1px solid #afc2b7;border-radius:5px;cursor:pointer}
+button.on{color:white;background:#174a40;border-color:#174a40}button:hover,select:hover{border-color:#174a40}
+.paper{background:#fffef9;border:1px solid #d4dccf;border-radius:8px;margin:12px 0;overflow-x:auto}
+svg{width:100%;min-width:660px;display:block}svg text{font:13px "Microsoft YaHei",sans-serif;fill:#46605a}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right}td,th{padding:7px 12px;border-bottom:1px solid #e4e8dd}tr:last-child td{border:0}
+th{font-size:13px;color:#4a635c;font-weight:normal;background:#f9faf4}td:first-child,th:first-child{text-align:left}
+td:nth-child(2){font-weight:700}tbody tr:hover{background:#f4f4e7}#one{border-left:6px solid #15716b}#two{border-left:6px solid #c36822}
+#summary{background:#164a42;color:#fffef9;border-radius:6px;padding:13px 17px;margin-top:12px}
+a{color:#236759}input{accent-color:#15716b;flex:1;min-width:180px}#ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px}article{background:#fffef9;border-radius:8px;padding:14px 18px;border:1px solid #d4dccf}
+h3{margin:0 0 8px}article p{margin:4px 0}.dim{color:#526d65;font-size:13px}
+@media(max-width:680px){main{padding:14px}h1{font-size:36px}h2{font-size:19px}button,select{font-size:14px}}
+</style>
+<main>
+<header><div class="row"><small>创世纪 · 演化局　 /　 地块试算　 03</small><small id="seed"></small></div>
+<h1>定居百年</h1><p id="intro"></p></header>
+<section><div class="row"><h2>八组用工与建设对照</h2><small>第 101 至 200 年 · 三地合计</small></div>
+<div class="paper"><table id="totals"></table></div>
+<p class="note">人口与道路等级取第 200 年末。缺粮、物料、养地和修路按百年累计，修路包含重建。各地独立存粮，人口自然增减，关闭迁移与调粮。回田组在任一有人地区年初存粮不足上年口粮需求时，全境暂停工业一年，每年重判。</p>
+</section>
+<section>
+<div class="row"><h2>同一块地的两种走向</h2><div class="controls" id="places"></div></div>
+<div class="row" style="margin-top:12px"><div class="controls"><select aria-label="甲方案" id="one"></select><span>与</span><select aria-label="乙方案" id="two"></select></div><select aria-label="走势指标" id="metric"></select></div>
+<div class="paper"><svg id="chart" role="img" aria-label="百年逐地对比" viewBox="0 0 1000 255"></svg></div>
+<div class="row"><b id="year"></b><input aria-label="结算年份" type="range" id="time" min="0" max="99" value="99"><button id="gap">首次缺粮</button><button id="last">末年</button></div>
+<div id="summary"></div>
+<div class="paper"><table id="detail"></table></div><div id="ledger"></div>
+</section>
+<section class="note">
+<p>工业人数包含矿工、原料采集与加工人员，也包含不足一个工班而未产出物料的预留人员。山地工业优先采矿，矿石按国家供给平原农具。道路通过原有规则影响调粮损耗，本轮不计算运输收益。</p>
+<p id="explain"></p><a href="residents.csv" download>下载逐年地块账本</a>
+</section></main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id), n=v=>v.toLocaleString('zh-CN'), pct=v=>(v/10).toFixed(1)+'%', colors=['#15716b','#c36822'];
+const sum=(rows,k)=>rows.reduce((s,r)=>s+r[k],0);
+function table(id,heads,rows){
+ const el=$(id);el.replaceChildren();
+ const h=el.createTHead().insertRow();
+ for(const title of heads){const th=document.createElement('th');th.textContent=title;h.append(th)}
+ const body=el.createTBody();
+ for(const row of rows){const tr=body.insertRow();for(const v of row)tr.insertCell().textContent=v}
+}
+$('seed').textContent=data.seed+' · '+data.version+' · 2 国 3 地';
+$('intro').textContent='云海自然演替 100 年后，500 人迁入。'+data.sites.map(t=>t+'（'+data.places[t].kind+'）'+data.places[t].pop+' 人').join('，')+'。';
+$('explain').textContent='两成、四成指工业用工占比。除免原料组，每份工程物料暂需 '+n(data.raw)+' 单位本地生物量，余料留到下一年。留三成组仅采集当年覆盖率超过 30% 的部分。';
+table('totals',['方案',...data.sites.map(t=>t+'人口'),'总人口','缺粮','制成物料','消耗物料','养地次数','修路次数','道路等级和'],data.cases.map(c=>{
+ const a=c.lines.flatMap(l=>Object.values(l.tiles)),last=data.sites.map(t=>c.lines.at(-1).tiles[t]);
+ return [c.name,...last.map(r=>r.end_pop),sum(last,'end_pop'),...['shortage','made','used','care','built'].map(k=>n(sum(a,k))),sum(last,'road')];
+}));
+let site=data.sites[2];
+for(const t of data.sites){const el=document.createElement('button');el.textContent=t+' · '+data.places[t].kind;el.onclick=()=>{site=t;update()};$('places').append(el)}
+for(const id of ['one','two'])data.cases.forEach((c,i)=>$(id).add(new Option(c.name,i)));
+$('one').value=7;$('two').value=4;
+const metrics={end_pop:'年末人口',harvest:'产粮',need:'口粮需求',shortage:'缺粮',soil:'地力',cover:'植被覆盖率 (%)',road:'道路等级',materials:'工程物料库存',made:'制成物料',industry:'工业用工',farmers:'农业用工',builders:'工程用工',births:'出生',deaths:'死亡'};
+for(const k in metrics)$('metric').add(new Option(metrics[k],k));
+const selected=()=>['one','two'].map(id=>data.cases[+$(id).value]);
+function update(){
+ const m=$('metric').value,i=+$('time').value,year=data.start+i,cs=selected(),p=data.places[site];
+ Array.from($('places').children).forEach((el,j)=>el.classList.toggle('on',data.sites[j]===site));
+ const series=cs.map(c=>c.lines.map(l=>l.tiles[site]));
+ const val=r=>r[m]/(m==='cover'?10:1);
+ const high=4*Math.ceil(Math.max(1,...series.flat().map(val))/4);
+ const x=j=>58+901*j/(data.years-1),y=v=>218-183*v/high;
+ let html='';
+ for(let j=0;j<5;j++){
+  const v=high*j/4;
+  html+='<path d="M58 '+y(v)+'H959" stroke="#dee6de"/><text text-anchor="end" x="48" y="'+(y(v)+5)+'">'+v+'</text>';
+ }
+ for(const j of [0,9,19,29,39,49,59,69,79,89,99])html+='<text text-anchor="middle" x="'+x(j)+'" y="241">'+(data.start+j)+'</text>';
+ html+='<path d="M'+x(i)+' 30V218" stroke="#58776d" stroke-dasharray="4 4"/>';
+ series.forEach((rows,j)=>{
+  const d=rows.map((r,k)=>(k?'L':'M')+x(k).toFixed(1)+' '+y(val(r)).toFixed(1)).join('');
+  html+='<path d="'+d+'" stroke="'+colors[j]+'" stroke-width="2.7" stroke-dasharray="'+(j?'8 4':'none')+'" fill="none"/><circle cx="'+x(i)+'" cy="'+y(val(rows[i]))+'" r="4" fill="'+colors[j]+'"/>';
+ });
+ $('chart').innerHTML=html;
+ $('year').textContent='第 '+year+' 年';
+ const gap=series.map(rows=>rows.findIndex(r=>r.shortage>0)).filter(j=>j>=0);
+ $('gap').disabled=!gap.length;$('gap').onclick=()=>{$('time').value=Math.min(...gap);update()};
+ $('summary').textContent=site+' · '+metrics[m]+'　'+series.map((rows,j)=>cs[j].name+' '+n(val(rows[i]))).join('　 /　 ')+'　　'+(gap.length?'两组中最早在第 '+(data.start+Math.min(...gap))+' 年发生缺粮。':'两组在此地百年内都未缺粮。');
+ table('detail',['当年用工','年初人口','农业','工业','工程','产粮','缺粮','地力','植被','道路等级'],series.map((rows,j)=>{
+  const r=rows[i];return [cs[j].name,r.start_pop,r.farmers,r.industry,r.builders,r.harvest,r.shortage,r.soil,pct(r.cover),r.road]
+ }));
+ $('ledger').replaceChildren();
+ series.forEach((rows,j)=>{
+  const r=rows[i],el=document.createElement('article'),title=document.createElement('h3');
+  title.textContent=cs[j].name;title.style.color=colors[j];el.append(title);
+  const facts=['人口　'+r.start_pop+' ＋ 出生 '+r.births+' − 死亡 '+r.deaths+' ＝ '+r.end_pop,
+   '粮仓　'+r.food_before+' ＋ 收获 '+r.harvest+' − 消费 '+r.consumed+' ＝ '+r.food,
+   '物料　'+r.stock+' ＋ 制成 '+r.made+' − 工程 '+r.used+' ＝ '+r.materials,
+   '原料　'+n(r.raw_before)+' ＋ 采集 '+n(r.taken)+' − 加工 '+n(r.raw_used)+' ＝ '+n(r.raw_after),
+   '养地 '+r.care+' · 修路 '+r.built+' · 养路 '+r.maintained+' · 失修降级 '+r.lost+(r.paused?' · 暂停工业':''),
+   '年雨量 '+(r.rain/p.area).toFixed(0)+' 毫米 · 年末土壤水深 '+(r.water/p.area).toFixed(1)+' 毫米',
+   '地块结算记录　'+r.source];
+  facts.forEach((s,k)=>{const line=document.createElement('p');line.textContent=s;if(k>=4)line.className='dim';el.append(line)});
+  $('ledger').append(el);
+ });
+}
+for(const id of ['one','two','metric','time'])$(id).oninput=update;
+$('last').onclick=()=>{$('time').value=data.years-1;update()};
+update();
+</script></html>

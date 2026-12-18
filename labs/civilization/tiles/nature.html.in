@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云海千年 · 地块自然演化试算</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f3eb;color:#193936;font:15px/1.6 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1190px;margin:auto;padding:30px 4% 60px}
+header,.controls,.legend,.heading,nav,.group{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.controls,.heading{justify-content:space-between}header{border-top:4px solid;padding-top:15px}h1,h2,p{margin:0}h1{font:700 36px/1.5 SimSun,serif;letter-spacing:3px}h2{font-size:19px}small,.muted,footer{color:#536963;font-size:13px}small{letter-spacing:2px}header b{color:#a24a29}button,select{font:inherit;color:inherit;background:#fffdf6;border:1px solid #bcc9c2;border-radius:5px;padding:6px 12px;cursor:pointer}button[aria-pressed=true]{color:white;background:#185551;border-color:#185551}button:hover,select:hover{border-color:#ab5930}
+.controls{margin:22px 0 14px}.group{gap:5px}.maps,.details{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{border:1px solid #d5d9cf;background:#fffef9;border-radius:9px;overflow:hidden}.heading{padding:10px 15px}.heading b{font-size:16px}canvas{display:block;width:100%;cursor:crosshair}.legend{justify-content:center;margin:8px auto 18px;font-size:13px}.legend i{display:inline-block;width:135px;height:9px;border-radius:4px}
+section{margin-top:22px;border-top:1px solid #bcc9c2;padding-top:16px}nav{margin:12px 0;gap:4px}nav button{font-size:14px;padding:5px 9px}nav span{color:#9a6348}.summary{padding:9px 14px;color:#fff;background:#20514e;border-radius:6px;margin-bottom:14px}.details article{padding:13px 16px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:5px 0;border-bottom:1px solid #ebece4}td:first-child,th:first-child{text-align:left}th{color:#536963;font-weight:400}td:last-child{font-weight:600}.details .muted{margin:6px 0}footer{margin-top:22px}
+@media(max-width:760px){.maps,.details{grid-template-columns:1fr}h1{font-size:29px}.group{font-size:13px}button,select{padding:5px 9px}.controls{margin-top:12px}}
+</style>
+<main>
+<header><div><small>创世纪 · 演化局　 /　地块实验 01 — 02</small><h1>云海千年水文图志</h1></div>
+<div><b id="condition"></b><p class="muted" id="desc"></p><a href="#rain" style="color:#185551">查看五年减雨试验 ↓</a></div></header>
+<div class="controls"><div class="group" id="mode"></div><div class="group" id="years"></div><select id="layer" aria-label="地图图层"></select></div>
+<div class="maps">
+<article><div class="heading"><b>原始保水能力</b><span id="left"></span></div><canvas id="a"></canvas></article>
+<article><div class="heading"><b>降低上游保水能力</b><span id="right"></span></div><canvas id="b"></canvas></article>
+</div>
+<div class="legend" id="legend"></div>
+<section style="margin-top:0">
+<div class="heading" style="padding:0"><h2>水流从哪里来，流向哪里</h2><span class="muted">点击地图或沿途地名查看本地收支，白线为所选水路</span></div>
+<nav id="route"></nav><p class="summary" id="trace"></p>
+<div class="details"><article><h2 id="local"></h2><p class="muted" id="meta"></p><table id="reads"></table></article>
+<article><h2 id="world"></h2><p class="muted">年初存水 ＋ 降雨 ＝ 蒸散 ＋ 入海 ＋ 年末存水</p><table id="budget"></table>
+<p id="audit" class="muted"></p></article></div>
+</section>
+<section id="rain">
+<h2 id="rainTitle"></h2>
+<p>从生态基线第 1000 年末另开两组。第 1001 至 1005 年全图年降雨减半，随后 50 年恢复与原组相同的降雨。点击上方地图可换地区。</p>
+<div class="heading"><div class="group" id="measure"></div><b><span style="color:#185551">━ 原降雨</span>　<span style="color:#b84d25">┅ 五年减半</span></b></div>
+<article><svg viewBox="0 0 1000 220" id="plot" style="display:block;width:100%" role="img" aria-label="五年减雨及五十年恢复对照"></svg></article>
+<p class="muted">浅橙色为降雨减半期。按同年原组的 ±5% 为接近，显示从恢复降雨起首次连续三年接近的起始年份。收成按每地 100 人、空仓、无技能与工程试算，不扣减自然世界的土地和资源。</p>
+<table id="recovery"></table>
+</section>
+<footer>试算单位为毫米 × 地图像素，水深按各地区面积折算。年末地表水含刚汇入、下一年才继续流动的水。白线按地图像素流向绘制，圆点标示沿途地区中心。植被试算以覆盖率代表生物量，纯水文组固定初始植被与地力。数值用于游戏规则对照，未经现实尺度校准。<br>上方地图差值为降低保水能力后减去原值。每年的完整水账见 <a href="water.csv">water.csv</a>。另见 <a href="settlement.json">迁入、生产与修路试算记录</a>。</footer>
+</main>
+<script>
+const data=__DATA__;
+const $=id=>document.getElementById(id),{sites,route,map}=data,{w,h,names}=map,ids=Uint8Array.from(atob(map.pixels),x=>x.charCodeAt(0))
+const fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:1}),diff=n=>(n>0?'+':'')+fmt(n)
+let year=1000,mode=1,site=route[0]
+const metrics=[
+ ['土壤水深',0,180,'mm',['#bc633d','#ebc887','#c3dccc','#529da6','#154864']],
+ ['年末地表水深',1,4000,'mm',['#f2e4be','#91c8b3','#418f94','#28648b','#112c50']],
+ ['年降雨',2,1100,'mm',['#bf814d','#e8cf92','#92c4b6','#478b9e','#103957']],
+ ['植被覆盖率',6,100,'%',['#b47649','#dbbd83','#a2bd83','#49865f','#16483a']],
+ ['地力',7,100,'',['#994521','#dc8f50','#ebce8f','#aebe72','#376342']]]
+metrics.forEach(([name],i)=>$('layer').add(new Option(name,i)))
+const centers=names.map(()=>[0,0])
+for(let i=0;i<ids.length;i++){const c=centers[ids[i]];c[0]+=i%w;c[1]+=Math.floor(i/w)}
+names.forEach((n,i)=>{if(n)centers[i]=centers[i].map(v=>v/sites[n].area)})
+const xy=n=>centers[names.indexOf(n)]
+function buttons(node,values,current,select){
+ $(node).replaceChildren()
+ for(const [value,label] of values){
+  const b=document.createElement('button');b.innerText=label;b.setAttribute('aria-pressed',value===current)
+  b.onclick=()=>{select(value);render()};$(node).append(b)
+  if(node==='route'&&value!==route.at(-1))$(node).append(' → ')
+ }
+}
+function rgb(colors,f){
+ const k=Math.max(0,Math.min(3.999,f*4)),a=Math.floor(k)
+ return [1,3,5].map(p=>Math.round([a,a+1].reduce((v,j)=>v+parseInt(colors[j].slice(p,p+2),16)*(j===a?1-k+a:k-a),0)))
+}
+function draw(id,frame,k){
+ const [label,index,max,unit,colors]=metrics[$('layer').value]
+ const value=n=>frame.tiles[n][index]/(index<=2?sites[n].area:index===6?10:1)
+ $(k?'right':'left').textContent=site+'　'+fmt(value(site))+' '+unit
+ const c=$(id),ctx=c.getContext('2d');c.width=w;c.height=h
+ const pic=ctx.createImageData(w,h),palette=names.map(n=>n?rgb(colors,value(n)/max):[221,232,230])
+ for(let i=0;i<ids.length;i++){
+  const ix=ids[i],edge=ix&&(ids[i-1]!==ix||ids[i-w]!==ix),mul=edge?0.77:1
+  for(let j=0;j<3;j++)pic.data[4*i+j]=palette[ix][j]*mul
+  pic.data[4*i+3]=255
+ }
+ ctx.putImageData(pic,0,0)
+ ctx.beginPath();map.line.forEach(p=>ctx.lineTo(p%w+.5,Math.floor(p/w)+.5))
+ ctx.strokeStyle='#20423a';ctx.lineWidth=3.6;ctx.stroke();ctx.strokeStyle='#fffbe2';ctx.lineWidth=1.8;ctx.stroke()
+ for(const n of new Set([...route,site])){
+  ctx.beginPath();ctx.arc(...xy(n),n===site?5:2.4,0,Math.PI*2);ctx.fillStyle=n===site?'#f46c2c':'#16403e';ctx.fill();ctx.stroke()
+ }
+ c.onclick=e=>{const r=c.getBoundingClientRect(),n=names[ids[Math.floor(e.offsetY*h/r.height)*w+Math.floor(e.offsetX*w/r.width)]];if(n){site=n;render()}}
+ $('legend').innerHTML=label+'　0 <i style="background:linear-gradient(90deg,'+colors.join(',')+')"></i> '+max+unit+(index===1?' 以上':'')+'　　 🟠 当前地区'
+}
+function table(id,rows){
+ $(id).innerHTML='<tr><th>项目</th><th>原值</th><th>对照</th><th>差值</th></tr>'+rows.map(([name,a,b])=>'<tr><td>'+name+'</td><td>'+fmt(a)+'</td><td>'+fmt(b)+'</td><td>'+diff(b-a)+'</td></tr>').join('')
+}
+let measure=1
+function rainChart(){
+ const labels=['降雨 mm','土壤水 mm','植被 %','百人产粮']
+ $('rainTitle').innerText=site+' · 连续五年少雨后，会怎样？'
+ buttons('measure',labels.map((n,i)=>[i,n]),measure,v=>measure=v)
+ const series=data.drought.map(pair=>pair.map(branch=>branch[site]))
+ const top=Math.max(1,Math.ceil(Math.max(...series.flat().map(r=>r[measure]))/10)*10)
+ const x=i=>60+16.8*i,y=v=>180-v*156/top
+ let chart='<rect x="52" width="84" y="18" height="168" fill="#fae3ce"/>'
+ for(const v of [0,top/2,top])chart+='<path stroke="#d7e1d9" d="M52 '+y(v)+'H976"/><text x="44" y="'+(y(v)+5)+'" text-anchor="end">'+v+'</text>'
+ for(const i of [0,5,14,24,34,44,54])chart+='<text x="'+x(i)+'" y="207" text-anchor="middle">'+(1001+i)+'</text>'
+ for(let k=0;k<2;k++)chart+='<polyline fill="none" stroke="'+(k?'#b84d25':'#185551')+'" stroke-width="3" stroke-dasharray="'+(k?'6 5':'none')+'" points="'+series.map((r,i)=>x(i)+','+y(r[k][measure])).join(' ')+'"/>'
+ $('plot').innerHTML=chart
+ $('recovery').innerHTML='<tr><th>指标</th><th>第 1005 年原组</th><th>减雨组</th><th>首次连续接近</th></tr>'+labels.map((label,j)=>{
+  const near=series.map(([a,b])=>Math.abs(a[j]-b[j])<=0.05*a[j])
+  const first=near.findIndex((ok,i)=>i>=5&&ok&&near[i+1]&&near[i+2])
+  return '<tr><td>'+label+'</td><td>'+fmt(series[4][0][j])+'</td><td>'+fmt(series[4][1][j])+'</td><td>'+(first<0?'尚未观测到':(1001+first)+' 年')+'</td></tr>'
+ }).join('')
+}
+function render(){
+ rainChart()
+ const run=data.runs[mode],frames=run.frames[year],s=sites[site],src=route[0]
+ $('condition').innerText='只改变'+src+'的基础蓄水上限　'+sites[src].capacity+' → '+data.changed+' mm'
+ $('desc').innerText=data.version+'　 /　'+Object.keys(sites).length+' 个地区　 /　无人、无国家、同种子'
+ buttons('mode',[[0,'纯水文'],[1,'水文与植被']],mode,v=>mode=v)
+ buttons('years',[1,10,100,1000].map(y=>[y,'第 '+y+' 年']),year,v=>year=v)
+ buttons('route',route.map(n=>[n,n]),site,v=>site=v)
+ draw('a',frames[0],0);draw('b',frames[1],1)
+ const trace=run.trace[site],first=run.first[site]
+ $('trace').innerText=trace?site+'的水账首次在第 '+first+' 年出现差异。当年入流变化 '+diff(trace[1]-trace[0])+'，径流变化 '+diff(trace[3]-trace[2])+'，年末存水变化 '+diff(trace[5]-trace[4])+'。':'该地不在选定水路上。下表可核对两组在第 '+year+' 年的实际差异。'
+ $('local').innerText=site+'　→　'+(s.outlet||'大海')
+ $('meta').innerText='面积 '+s.area+' 像素　相对海拔 '+s.height+'　地表蓄水上限 '+s.pond+' mm'
+ table('reads',['土壤水','地表水','降雨','蒸散','入流','流出','植被 %','地力','侵蚀','沉积'].map((name,i)=>[name,...frames.map(f=>f.tiles[site][i]/(i===6?10:1))]))
+ $('world').innerText='第 '+year+' 年 · 全图水账'
+ const labels={before:'年初存水',rain:'降雨',evap:'蒸散',sea:'入海',after:'年末存水'}
+ table('budget',[...Object.entries(labels).map(([k,name])=>[name,...frames.map(f=>f.world[k])]),['收支差额',...frames.map(({world:b})=>b.before+b.rain-b.evap-b.sea-b.after)],['千年累计入海',...run.sea]])
+ $('audit').innerText='第 '+year+' 年，原始组有 '+frames[0].stats[0]+' 个地区植被覆盖率达到 60%，'+frames[0].stats[1]+' 个地区低于 10%。'
+}
+$('layer').onchange=render;render()
+</script>
+</html>

@@ -1,0 +1,60 @@
+{
+  "calendar": "开埠",
+  "origin": "港口初开",
+  "titles": {
+    "found": "码头落脚",
+    "plain": "新田入册",
+    "mine": "矿石入账",
+    "water": "添水界",
+    "frontier": "拓地连年",
+    "pause": "研账停笔",
+    "discovery": "新农法",
+    "zero": "粮仓见底"
+  },
+  "gazette": "地册上原有 {start} 区，如今记着 {end} 区。添了 {gain} 区，外派 {sent} 人。",
+  "account": "翻开年账，长了 {born} 口人，粮仓还余 {food} 粮。",
+  "expand": "地册添上{place}，这笔拓地支出记粮 {cost}，外派 {sent} 人。",
+  "hunger": "仓底还差 {short} 粮，户册少了 {lost} 人。",
+  "advance": "新农法记在账上了。农业改良达 {level} 级，明年见效。",
+  "historian": {
+    "value": "生计与回报",
+    "readings": {
+      "founded": {
+        "verdict": "先看生计",
+        "text": "城落在{terrain}，开张有粮 {food}。往后能养活多少人，才见选址的眼光。"
+      },
+      "gain": {
+        "verdict": "留待年账",
+        "text": "拿 {cost} 粮换来一片{terrain}，仓里还剩 {food}。这笔买卖，等新地有了出息再论。"
+      },
+      "costly": {
+        "verdict": "不记盈余",
+        "text": "粮账好算，花了 {cost}，还剩 {food}。可探路折了 {lost} 人，这笔账拿什么填平？新地入册，盈余暂且空着。"
+      },
+      "blocked": {
+        "verdict": "记作耗费",
+        "text": "粮去了 {cost}，地册没添一笔。下次再去{terrain}，先定好肯赔多少。"
+      },
+      "loss": {
+        "verdict": "折了本钱",
+        "text": "探一处{terrain}，折了 {lost} 人。码头上最难补的亏空，偏偏不在粮账里。"
+      },
+      "hunger": {
+        "verdict": "先保口粮",
+        "text": "少了 {short} 粮，便少了 {lost} 口人。来年的头一笔开支，该是备荒。"
+      },
+      "last": {
+        "verdict": "全账封存",
+        "text": "最后差的只有 {short} 粮。人都没了，余下的家当还算谁的盈余？"
+      },
+      "discovery": {
+        "verdict": "暂不入账",
+        "text": "农法已改到 {level} 级，这一栏先留白。等来年粮食进仓，才知道值多少。"
+      },
+      "growth": {
+        "verdict": "添口添手",
+        "text": "添了 {born} 口人，添了吃饭的嘴，也添了做事的手。这笔粮花得值。"
+      }
+    }
+  }
+}

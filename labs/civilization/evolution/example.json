@@ -1,0 +1,24 @@
+{
+  "format":"evolution-traits-1",
+  "groups":{"地力":true,"国策":true,"代谢":true,"准入":true},
+  "traits":{
+    "沃土":{"kind":"tile","group":"地力","rules":{
+      "增产":{"port":"yield_percent","amount":"25"}
+    }},
+    "协作农庄":{"kind":"country","group":"国策","exclusive":"农业制度","rules":{
+      "混居增产":{"port":"yield_percent","when":"B.族数 - 1","amount":"25"}
+    }},
+    "节食":{"kind":"species","group":"代谢","rules":{
+      "口粮减半":{"port":"need_percent","amount":"-50"}
+    }},
+    "限额迁入":{"kind":"country","group":"准入","rules":{
+      "拒绝大批迁入":{"port":"deny_entry","when":"B.迁入 - 1","amount":"1"}
+    }}
+  },
+  "bindings":[
+    {"kind":"tile","id":"a","trait_id":"沃土"},
+    {"kind":"country","id":"tuomatou","trait_id":"协作农庄"},
+    {"kind":"species","id":"group_a","trait_id":"节食"},
+    {"kind":"country","id":"leviathan","trait_id":"限额迁入"}
+  ]
+}

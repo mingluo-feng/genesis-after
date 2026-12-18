@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>河谷六十年 · 创世纪演化局</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1080px;padding:30px 4%;background:#f3f4ec;color:#162e29;font:16px/1.6 "Microsoft YaHei",sans-serif}
+header,nav,.range{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{margin:.1em 0;font-size:clamp(26px,5vw,38px);font-family:STSong,SimSun,serif}
+p,small{color:#4c665d}small{font-size:14px}h2{font-size:19px;margin:14px 0 8px}
+nav{gap:16px;padding:15px 0}nav label{flex:1;min-width:155px;font-weight:700}
+select{display:block;width:100%;margin-top:6px;font:inherit;color:inherit;background:#fff;border:1px solid #cad5cc;padding:9px;border-radius:7px}
+section{border-radius:14px;background:#fff;padding:18px 24px;margin-bottom:16px;border:1px solid #dce4db}
+svg{display:block;width:100%;touch-action:pan-y;cursor:crosshair}
+input{flex:1;min-width:110px;accent-color:#236954}output{font-weight:700;min-width:6em}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:7px;border-bottom:1px solid #e4ebe5;text-align:right}
+th:first-child,td:first-child{text-align:left}th{font-size:14px}td:nth-child(2),th:nth-child(2),.a{color:#14745e}
+td:last-child,th:last-child,.b{color:#ac4e22}.details{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+@media(max-width:750px){.details{display:block}section{padding:12px}body{font-size:14px}nav label{min-width:120px}}
+</style>
+<header><div><small>创世纪 · 演化局　/　地块实验</small><h1>河谷六十年</h1></div><small>第 1—30 年　各自管理<br>第 31—60 年　六人复耕</small></header>
+<nav>
+<label class="a">实线 · 方案一<select id="left"></select></label>
+<label class="b">虚线 · 方案二<select id="right"></select></label>
+<label>观察指标<select id="metric"></select></label>
+</nav>
+<section>
+<header><strong id="values"></strong><small id="legend"></small></header>
+<svg id="chart" viewBox="0 0 920 308" role="img" aria-label="两种方案第 1 至 60 年逐年比较"></svg>
+<div class="range"><output id="current"></output><input type="range" min="1" max="60" value="30" id="year" aria-label="查看年份"><small id="stage"></small></div>
+</section>
+<section class="details"><div><h2>所选年份</h2><table id="annual"></table></div><div><h2>截至该年的累计结果</h2><table id="sums"></table><p id="notes"></p></div></section>
+<small>每局 20 人，粮仓年产 20 粮，年需共 20 粮，另有河谷产出和运输消耗。常规组期初 350 粮，低库存组期初 30 粮。缺粮不触发减员。耕地和道路为年末等级，收获与运费按年初状态结算。数值为试算参数。</small>
+<script>
+const csv = `__TRIAL_CSV__`.trim().split(/\r?\n/);
+const fields = csv.shift().split(','), data = {};
+for(const line of csv){
+  const row=line.split(','), id=row[0], entry={};
+  fields.slice(1).forEach((k,i)=>entry[k]=Number(row[i+1]));
+  (data[id]??=[]).push(entry);
+}
+const cases={
+  vacant:['全部迁空','无人耕作或维护。'],fallow:['留人休耕','留 2 人，停耕且不维护。'],
+  road_only:['休耕养路','留 2 人，每三年派 1 人养路。'],preserve:['休耕护田养路','留 2 人，每三年各派 1 人护田、养路。'],
+  intensive:['连续耕作','6 人年年耕作，不养地、不修路。'],soil_only:['耕作养地','6 人中每年派 1 人养地。'],
+  managed:['耕作养地修路','6 人中每年派 1 人养地，每三年再派 1 人养路。'],
+  rotation:['耕二休一','6 人耕两年，第三年停耕并护田养路。'],rebuild:['迁空后重建','迁空 30 年，第 31—33 年每年各派 1 人开垦和修路。']
+};
+const measures={soil:'年末地力',cleared:'新增耕地等级',road:'道路等级',harvest:'河谷收获',loss:'全国运输消耗',stock:'全国年末库存',low_shortage:'低库存组缺粮',low_stock:'低库存组年末库存',workers:'工程和维护人数'};
+const $=id=>document.getElementById(id);
+function choices(id,items,value){
+  for(const [key,label] of Object.entries(items)) $(id).add(new Option(Array.isArray(label)?label[0]:label,key));
+  $(id).value=value;
+}
+choices('left',cases,'vacant'); choices('right',cases,'managed'); choices('metric',measures,'soil');
+const x=i=>54+i*836/59;
+function draw(){
+  const ids=[$('left').value,$('right').value], m=$('metric').value, n=Number($('year').value);
+  const pair=ids.map(k=>data[k]), selected=pair.map(rows=>rows[n-1]);
+  const peak=Math.max(1,...pair.flatMap(rows=>rows.map(d=>d[m])));
+  const step=m==='soil'?25:['cleared','road'].includes(m)?1:Math.ceil(peak/4);
+  const y=v=>258-v*55/step;
+  const text=(px,py,t)=>'<text x="'+px+'" y="'+py+'" fill="#5b706a" text-anchor="middle" font-size="16">'+t+'</text>';
+  let svg='<rect x="472" y="30" width="418" height="228" fill="#f3f6ef"/>'+text(248,20,'分组管理')+text(681,20,'恢复六人居住');
+  for(let i=0;i<5;i++) svg+='<path d="M54 '+y(i*step)+'H890" stroke="#d7e0da"/>'+text(25,y(i*step)+6,i*step);
+  for(const yr of [1,10,20,30,40,50,60]) svg+=text(x(yr-1),287,yr+'年');
+  svg+='<path d="M'+x(n-1)+' 30V258" stroke="#61736d"/>';
+  pair.forEach((rows,k)=>{
+    const c=k?'#b95225':'#14745e';
+    const pts=rows.map((d,i)=>x(i)+','+y(d[m])).join(' ');
+    svg+='<polyline fill="none" stroke="'+c+'" stroke-width="'+(k?3:4)+'" stroke-dasharray="'+(k?'8 5':'none')+'" points="'+pts+'"/>';
+    svg+='<circle cx="'+x(n-1)+'" cy="'+y(rows[n-1][m])+'" r="'+(k?4:7)+'" fill="'+c+'"/>';
+  });
+  $('chart').innerHTML=svg;
+  $('current').textContent='第 '+n+' 年';
+  $('stage').textContent=n<=30?'分组管理':'复耕第 '+(n-30)+' 年';
+  $('values').innerHTML=measures[m]+'　<span class="a">'+selected[0][m]+'</span>　/　<span class="b">'+selected[1][m]+'</span>';
+  $('legend').textContent=['low_shortage','low_stock'].includes(m)?'期初 30 粮':'期初 350 粮';
+  const title='<tr><th>指标</th>'+ids.map(id=>'<th>'+cases[id][0]+'</th>').join('')+'</tr>';
+  const row=(title,vals)=>'<tr><td>'+title+'</td><td>'+vals[0]+'</td><td>'+vals[1]+'</td></tr>';
+  $('annual').innerHTML=title+Object.entries({residents:'河谷居民',...measures}).map(([k,t])=>row(t,selected.map(d=>d[k]))).join('');
+  $('sums').innerHTML=title+['harvest','loss','workers','low_shortage'].map(k=>row(k==='workers'?'工程维护人年':measures[k],pair.map(rows=>rows.slice(0,n).reduce((s,d)=>s+d[k],0)))).join('');
+  $('notes').innerHTML=ids.map((id,i)=>'<b class="'+(i?'b':'a')+'">'+cases[id][0]+'</b>　'+cases[id][1]).join('<br>')+'<br>第 31 年起，各组每年养地，每三年养路。仅重建组追加工程。';
+}
+for(const id of ['left','right','metric','year']) $(id).addEventListener('input',draw);
+$('chart').addEventListener('click',event=>{
+  const rect=$('chart').getBoundingClientRect();
+  $('year').value=Math.round(((event.clientX-rect.left)*920/rect.width-54)*59/836)+1;
+  draw();
+});
+draw();
+</script>
+</html>

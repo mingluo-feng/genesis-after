@@ -1,0 +1,217 @@
+{
+  "schema": 1.0,
+  "id": "niciyuan",
+  "name": "二刺螈仌",
+  "stats": {
+    "pop": 3.0,
+    "ap": 2.0,
+    "tech": 2.0,
+    "rule": 3.0,
+    "culture": 5.0
+  },
+  "flavor": "二刺猿与兽人混居，议席由二刺猿把持。互市缓解门第之限，边境守备依靠文化声望。",
+  "industries": {
+    "farm": 40.0,
+    "mine": 20.0,
+    "lab": 40.0
+  },
+  "policy": [
+    "守土兴文",
+    "平原",
+    "culture"
+  ],
+  "color": "#b79ade",
+  "style": "niciyuan",
+  "national_pen": "forum_voice",
+  "country_base": {
+    "format": "country-base-3",
+    "属性": {
+      "人口": {
+        "类型": "核心",
+        "绑定": "pop"
+      },
+      "科技": {
+        "类型": "核心",
+        "绑定": "tech"
+      },
+      "统治": {
+        "类型": "核心",
+        "绑定": "rule"
+      },
+      "文化": {
+        "类型": "核心",
+        "绑定": "culture"
+      },
+      "住房": {
+        "类型": "核心",
+        "初值": 0.0
+      },
+      "行动力": {
+        "类型": "核心",
+        "初值": 2.0
+      },
+      "留居基数": {
+        "类型": "存量",
+        "初值": 0.65
+      }
+    },
+    "特性": {
+      "保留居民": true,
+      "户籍普查": true,
+      "议席典礼": true,
+      "议院学派": true,
+      "门第之限": true,
+      "晋阶仪式": true,
+      "边地议席": true,
+      "杂居互市": true,
+      "议席留白": true
+    },
+    "规律": {
+      "开拓留居": {
+        "特性": "保留居民",
+        "目标": "每区留居人数",
+        "公式": "A.留居基数"
+      },
+      "户籍普查": {
+        "国技": "register",
+        "特性": "户籍普查",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.capacity": 1.0
+        }
+      },
+      "议席典礼": {
+        "国技": "rite",
+        "特性": "议席典礼",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.retreat_reduction_pct": 5.0
+        }
+      },
+      "议院学派": {
+        "国技": "academy",
+        "特性": "议院学派",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.study_yield": 1.0
+        }
+      },
+      "门第之限": {
+        "国技": "barrier",
+        "特性": "门第之限",
+        "参数": {
+          "base.production_pct": -15.0
+        }
+      },
+      "晋阶仪式": {
+        "国技": "pageant",
+        "特性": "晋阶仪式",
+        "参数": {
+          "base.retreat_reduction_pct": 15.0,
+          "base.work": 1.0
+        }
+      },
+      "边地议席": {
+        "国技": "frontier",
+        "特性": "边地议席",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.retreat_reduction_pct": 5.0
+        },
+        "分级": "culture"
+      },
+      "杂居互市": {
+        "国技": "crops",
+        "特性": "杂居互市",
+        "参数": {
+          "base.production_pct": 10.0
+        },
+        "触发": {
+          "when": "mixed"
+        }
+      },
+      "议席留白": {
+        "国技": "council_notes",
+        "特性": "议席留白",
+        "参数": {},
+        "旁注": {
+          "allocation": "议决{分配}。各族发言未载。",
+          "rule": "议决统治升至 {等级} 级。各族发言未载。"
+        }
+      }
+    }
+  },
+  "population_mix": {
+    "species_d662628ce3bb95986e44d5cb": 6667,
+    "species_52c93805dbd20db198268644": 3333
+  },
+  "species_profiles": {
+    "species_d662628ce3bb95986e44d5cb": {
+      "name": "二刺猿",
+      "description": "繁衍依赖本地配对，幼体不易成活。与其他种族混居能多容纳居民，人数不足当地一半时更善于隐蔽栖居。",
+      "traits": [
+        "rare",
+        "veil",
+        "abandon",
+        "fluid",
+        "hidden_roll"
+      ],
+      "habitat": {
+        "breath": "amphibious",
+        "humidity": [
+          60.0,
+          100.0
+        ],
+        "salt": [
+          0.0,
+          50.0
+        ],
+        "dissolved": [
+          60.0,
+          100.0
+        ],
+        "water_heat": [
+          400.0,
+          810.0
+        ],
+        "water_pressure": [
+          0.0,
+          30.0
+        ]
+      }
+    },
+    "species_52c93805dbd20db198268644": {
+      "name": "兽人",
+      "description": "善于经营人口稀少的新聚落，食量较大。",
+      "traits": [
+        "farming",
+        "camp",
+        "caravan",
+        "appetite",
+        "road_chant"
+      ],
+      "habitat": {
+        "heat": [
+          240.0,
+          860.0
+        ],
+        "humidity": [
+          12.0,
+          85.0
+        ],
+        "oxygen": [
+          78.0,
+          100.0
+        ]
+      }
+    }
+  },
+  "required_primary": "species_d662628ce3bb95986e44d5cb",
+  "field_preferences": {},
+  "illustration_id": "niciyuan",
+  "crest_id": "niciyuan"
+}

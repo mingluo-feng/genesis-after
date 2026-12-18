@@ -1,0 +1,92 @@
+extends "res://tests/workshop.gd"
+const Case = preload("res://tests/world_basis.gd")
+const Package = preload("res://game/world/world_package.gd")
+
+
+func _run():
+	screen = Scene.instantiate()
+	root.add_child(screen)
+	await process_frame
+	menu = screen.menu
+	panel = menu.settings
+	assert(not menu.conversion_notice,menu.conversion_notice)
+	menu.new_game.pressed.emit()
+	preload("res://tests/roster.gd").select_settled(panel)
+	while panel.watch.disabled: await process_frame
+	var plan = panel.frozen_draft()
+	plan.basis = JSON.parse_string(JSON.stringify(Case.rules()))
+	Package.Library.Openings.remember(plan,panel.current_spec())
+	panel.open("edit",plan)
+	panel.desk.toggles["世界设定"].pressed.emit()
+	await _shot("desk")
+	panel.desk.buttons["世界基底"].pressed.emit()
+	var dialog = panel.basis_editor
+	assert(dialog.visible)
+	await _shot("food")
+	dialog._page(0,"custom_mana")
+	dialog.controls.name.text = "灵气"
+	dialog.controls.name.text_changed.emit("灵气")
+	dialog._page(1,"custom_spirit")
+	assert(dialog.controls.priority.text=="A.灵气")
+	dialog.hide()
+	dialog.edit()
+	dialog._select(4)
+	await _shot("pool")
+	dialog._page(1,"custom_spirit")
+	dialog.controls.priority.text = "A.未知"
+	dialog.controls.priority.text_changed.emit(dialog.controls.priority.text)
+	dialog.apply()
+	assert(dialog.visible and panel.basis_pack.skills.custom_spirit.priority=="A.魔力")
+	dialog._page(1,"custom_spirit")
+	dialog.controls.priority.text = "A.魔力"
+	dialog.controls.priority.text_changed.emit(dialog.controls.priority.text)
+	await _shot("skill")
+	assert(dialog.size.y<root.get_visible_rect().size.y-30,str(dialog.size))
+	dialog._page(2,"explore")
+	var formula = dialog.controls.formula
+	formula.text = "A.文化 + 2 * A.灵性"
+	formula.text_changed.emit(formula.text)
+	await _shot("effects")
+	assert(dialog.draft.effects.explore.formula==formula.text)
+	plan.basis.effects.explore.formula = formula.text
+	dialog._page(3,"farm")
+	await _shot("policy")
+	dialog.apply()
+	assert(not dialog.visible)
+	var edited = panel.frozen_draft()
+	assert(edited.basis==plan.basis,str(edited.basis))
+	panel.open("play",edited)
+	while panel.watch.disabled: await process_frame
+	assert(not panel.presets.choices.has("rules"))
+	dialog.edit()
+	assert(not dialog.visible)
+	panel._tab(2)
+	await _shot("opening")
+	assert(not panel.basis_editor.visible)
+	var world = panel.prepare_world(panel.frozen_draft())
+	assert(world and world.basis.custom_growth)
+	var pack = Package.snapshot(panel,panel.frozen_draft(),world.journal.world)
+	var check = Package.inspect(JSON.parse_string(JSON.stringify(pack,"",false,true)),panel)
+	assert(check.has("data"),str(check.get("error")))
+	assert(check.data.basis==edited.basis)
+	screen._install(world)
+	screen._country_clicked("tuomatou")
+	await _shot("nation")
+	assert("灵性" in screen.country_panel.extras.text and "魔力" in screen.country_panel.extras.text)
+	screen.sector_button.pressed.emit()
+	assert("魔力" in screen.sectors.resources)
+	screen.game_view.dock.close()
+	screen._country_clicked("tuomatou")
+	assert(world.take("tuomatou"))
+	screen._refresh()
+	var turn = screen.console_panel
+	assert(turn.stats.has("custom_spirit") and not turn.stats.has("culture"))
+	turn.stats.custom_spirit.pressed.emit()
+	await _shot("growth")
+	assert(world.nations.tuomatou.abilities.custom_spirit==2 and world.nations.tuomatou.points==2)
+	turn.undo.pressed.emit()
+	assert(world.nations.tuomatou.abilities.custom_spirit==1 and world.nations.tuomatou.points==4)
+	turn._policy()
+	assert("custom_spirit" in turn.directives and "culture" not in turn.directives)
+	print("BASIS UI PASS")
+	quit()

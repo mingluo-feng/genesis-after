@@ -1,0 +1,21 @@
+{
+  "founded": {"label":"建国", "sample":{"region":"云津", "terrain":"山地", "pop":2, "food":4, "ore":2}},
+  "explore.success": {"label":"探索成功", "when":{"success":true}, "sample":{"region":"枫谷", "terrain":"平原"}},
+  "explore.failure": {"label":"探索失利", "when":{"success":false}, "sample":{"region":"枫谷", "terrain":"平原"}},
+  "expand.success": {"label":"拓地成功", "when":{"success":true}, "sample":{"region":"枫谷", "terrain":"平原"}},
+  "expand.failure": {"label":"拓地受阻", "when":{"success":false}, "sample":{"region":"枫谷", "terrain":"平原"}},
+  "growth": {"label":"人口增长", "sample":{"before":4, "born":2, "after":6, "paid":2}},
+  "famine": {"label":"饥荒减员", "sample":{"before":5, "lost":2, "after":3, "short":1.25}},
+  "famine.one": {"label":"饥荒后仅余一人", "when":{"after":1}, "sample":{"before":3, "lost":2, "after":1, "short":1.25}},
+  "famine.zero": {"label":"饥荒后人口归零", "when":{"after":0}, "sample":{"before":1, "lost":1, "after":0, "short":0.125}},
+  "overflow": {"label":"粮仓满溢", "sample":{"food":1.75}},
+  "discovery": {"label":"农业改良", "sample":{"before":0, "after":1, "research":3, "effective_round":8}},
+  "effective": {"label":"改良生效", "sample":{"level":1}},
+  "annals.found": {"label":"国史 · 建国", "when":{"topic":"found"}, "sample":{"terrain":"山地","region":"云津","pop":2,"food":4}},
+  "annals.frontier": {"label":"国史 · 首次拓地", "when":{"topic":"frontier"}, "sample":{"year":3,"region":"枫谷","terrain":"平原","origin":"山地"}},
+  "annals.retry": {"label":"国史 · 旧地重探成功", "when":{"topic":"retry"}, "sample":{"start":2,"year":5,"years":3,"terrain":"平原","region":"枫谷"}},
+  "annals.effective": {"label":"国史 · 改良施行", "when":{"topic":"effective"}, "sample":{"start":20,"year":21,"level":1}},
+  "annals.fallow": {"label":"国史 · 转耕无收后断粮归零", "when":{"topic":"fallow"}, "sample":{"start":2,"year":4,"years":2,"short":0.125}},
+  "annals.last": {"label":"国史 · 断粮归零", "when":{"topic":"last"}, "sample":{"year":4,"pop":2,"short":0.125,"origin":"山地"}},
+  "annals.route": {"label":"国史 · 偏好改道后拓地", "when":{"topic":"route"}, "sample":{"start":2,"year":4,"years":2,"region":"云川","terrain":"森林","preference":"沿海优先","alternative":"龙原"}}
+}

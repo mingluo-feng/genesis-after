@@ -1,0 +1,31 @@
+{
+  "people_per_point": 100,
+  "countries": {
+    "tuomatou": {
+      "government": "港口城邦",
+      "shares": {"human": 85, "merfolk": 8, "dwarf": 5, "elf": 2}
+    },
+    "leviathan": {
+      "government": "海上城邦",
+      "shares": {"merfolk": 80, "human": 20}
+    },
+    "chong": {
+      "government": "牛牛首脑统一",
+      "shares": {"swarm": 1}
+    },
+    "niciyuan": {
+      "government": "阶层制度",
+      "required_primary": "newt",
+      "variants": {
+        "single": {"shares": {"newt": 1}},
+        "ruling": {
+          "shares": {"newt": 2, "orc": 1}
+        }
+      }
+    },
+    "mingmingming": {
+      "government": "社会结构未知",
+      "shares": {"sign": 1}
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "schema": 1.0,
+  "id": "mingmingming",
+  "name": "名名名",
+  "stats": {
+    "pop": 4.0,
+    "ap": 2.0,
+    "tech": 2.0,
+    "rule": 3.0,
+    "culture": 4.0
+  },
+  "flavor": "由颜文字组成的概念文明。邻地传习，奇年立说，偶年定式。",
+  "industries": {
+    "farm": 43.0,
+    "mine": 27.0,
+    "lab": 30.0
+  },
+  "policy": [
+    "循山探新",
+    "山地",
+    "rule"
+  ],
+  "color": "#dcc07a",
+  "style": "mingmingming",
+  "national_pen": "face_voice",
+  "country_base": {
+    "format": "country-base-3",
+    "属性": {
+      "人口": {
+        "类型": "核心",
+        "绑定": "pop"
+      },
+      "科技": {
+        "类型": "核心",
+        "绑定": "tech"
+      },
+      "统治": {
+        "类型": "核心",
+        "绑定": "rule"
+      },
+      "文化": {
+        "类型": "核心",
+        "绑定": "culture"
+      },
+      "住房": {
+        "类型": "核心",
+        "初值": 0.0
+      },
+      "行动力": {
+        "类型": "核心",
+        "初值": 2.0
+      },
+      "留居基数": {
+        "类型": "存量",
+        "初值": 0.65
+      }
+    },
+    "特性": {
+      "保留居民": true,
+      "异年立说": true,
+      "偶年定式": true,
+      "集群作息": true,
+      "悖论学会": true,
+      "山间书院": true,
+      "公理附记": true
+    },
+    "规律": {
+      "开拓留居": {
+        "特性": "保留居民",
+        "目标": "每区留居人数",
+        "公式": "A.留居基数"
+      },
+      "异年立说": {
+        "国技": "theory",
+        "特性": "异年立说",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.study_yield": 1.0
+        }
+      },
+      "偶年定式": {
+        "国技": "consensus",
+        "特性": "偶年定式",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.retreat_reduction_pct": 5.0
+        }
+      },
+      "集群作息": {
+        "国技": "cycle",
+        "特性": "集群作息",
+        "参数": {
+          "base.capacity": 1.0,
+          "base.production_pct": -25.0
+        }
+      },
+      "悖论学会": {
+        "国技": "paradox",
+        "特性": "悖论学会",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.study_yield": 1.0
+        }
+      },
+      "山间书院": {
+        "国技": "campus",
+        "特性": "山间书院",
+        "参数": {
+          "every": 3.0,
+          "max_rank": 4.0,
+          "per_rank.study_yield": 1.0
+        }
+      },
+      "公理附记": {
+        "国技": "theory_notes",
+        "特性": "公理附记",
+        "参数": {},
+        "旁注": {
+          "discovery": "已证，农业改良达到 {等级} 级，次年施行。",
+          "study": "本年研究新增 {研究}，尚待下一次验证。"
+        }
+      }
+    }
+  },
+  "species": "species_2ed38d7127e64a67a57da345",
+  "custom_species": {
+    "name": "颜文字",
+    "description": "无须口粮。相邻聚落的同族交换记忆，增进研究。人数稀少的聚落会合力抚育后代。",
+    "traits": [
+      "concept",
+      "glyph",
+      "choir",
+      "wander",
+      "recall",
+      "keepers",
+      "nursery",
+      "echo_sign"
+    ],
+    "habitat": {
+      "breath": "none",
+      "heat": [
+        0.0,
+        1000.0
+      ],
+      "wind": [
+        0.0,
+        100.0
+      ],
+      "humidity": [
+        0.0,
+        100.0
+      ],
+      "waves": [
+        0.0,
+        100.0
+      ]
+    }
+  },
+  "field_preferences": {},
+  "illustration_id": "mingmingming",
+  "crest_id": "mingmingming"
+}

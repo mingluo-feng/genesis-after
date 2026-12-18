@@ -1,0 +1,40 @@
+{
+  "land_templates": {
+    "terrace": {
+      "terrain": "hill_farm",
+      "food_capacity": 6,
+      "yield_percent": 150,
+      "attributes": {"water_balance": 12, "road_access": 2},
+      "tags": ["坡地", "可灌溉"]
+    }
+  },
+  "state": {
+    "tiles": {
+      "upper": {
+        "name": "上田",
+        "land_template": "terrace",
+        "owner": "demo",
+        "near": ["lower"],
+        "people": {"group_1": 4, "group_2": 2}
+      },
+      "lower": {
+        "name": "下田",
+        "land_template": "terrace",
+        "land": {"food_capacity": 2, "attributes": {"water_balance": 7}},
+        "owner": "demo",
+        "near": ["upper"],
+        "people": {"group_2": 4}
+      },
+      "island": {
+        "name": "孤洲",
+        "land": {"terrain": "sandbar", "food_capacity": 3, "attributes": {"water_balance": 5}}
+      }
+    }
+  },
+  "options": {
+    "effects_by_group": {
+      "group_1": {"food_capacity": 1, "water_balance": -1},
+      "group_2": {"road_access": 1}
+    }
+  }
+}

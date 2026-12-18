@@ -1,0 +1,26 @@
+{
+  "packs": [
+    {"countries":{"north":{"name":"山麓同盟"},"south":{"name":"潮湾"}}}
+  ],
+  "layout": {
+    "year":1,
+    "tiles":{
+      "hill":{
+        "owner":"north","near":["bay"],"food":0,
+        "people":{"human":2,"dwarf":2,"elf":2,"swarm":2,"newt":4},
+        "mix":{"newt":{"male":2,"female":2}}
+      },
+      "bay":{
+        "owner":"south","near":["hill"],"food":0,
+        "people":{"orc":2,"merfolk":2,"sign":4,"newt":2},
+        "mix":{"newt":{"male":2,"female":0}}
+      }
+    }
+  },
+  "options":{
+    "moves":[
+      {"from":"hill","to":"bay","species":"newt","count":2,"mix":{"female":2}},
+      {"from":"bay","to":"hill","species":"sign","count":2}
+    ]
+  }
+}

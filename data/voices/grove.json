@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "name": "林间口述",
+  "keywords": ["森林","树木","精灵","树冠","林间","年轮","古树","枝叶","种子"],
+  "we": "我们",
+  "people": "同根者",
+  "lines": {
+    "annals.route": ["若无「{preference}」，枝条本会伸向{alternative}。第 {start} 年试探的{region}，在第 {year} 年扎下了根。"],
+    "founded": ["{we}在{terrain}扎下了根，一共 {pop} 位{people}。"],
+    "explore.success": ["记牢这个地方，{region}，是{terrain}。"],
+    "explore.failure": ["{terrain}的故事，这回还讲不全。"],
+    "expand.success": ["年轮又宽了一圈，裹进一片{terrain}。"],
+    "expand.failure": ["根还没能伸进那片{terrain}。"],
+    "growth": ["数一数新芽吧，今年多了 {born} 位{people}。","枝上添了新绿。如今一共 {after} 位{people}。"],
+    "famine": ["落了 {lost} 片叶。{we}还剩 {after} 人。"],
+    "famine.one": ["只剩下一片叶子，还记得整棵树。"],
+    "famine.zero": ["最后一片叶子也落下了。"],
+    "discovery": ["把这条新农法讲给明年的人听。"],
+    "effective": ["去年记下的农法，今年用上了。"],
+    "annals.found": ["顺着年轮往里数，最里面那一圈，住着 {pop} 位{people}。"],
+    "annals.frontier": ["从{origin}长出的第一条新根，落在第 {year} 道年轮里。"],
+    "annals.retry": ["还记得那回没探清的{terrain}吗？过了 {years} 年，才有人把它讲全。"],
+    "annals.effective": ["第 {start} 年有了新农法，第 {year} 年它才落地生根。"],
+    "annals.fallow": ["人人下田却一无所获的那年，离最后一片叶子落下，还有 {years} 道年轮。"],
+    "annals.last": ["最初那 {pop} 位{people}的故事讲到了第 {year} 年，余下的只有风声。"]
+  }
+}
