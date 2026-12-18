@@ -25,8 +25,16 @@ static func install(menu):
 		if issue: return file+" · "+issue
 		issue = menu.settings.presets.world_definition_problem(row.data)
 		if issue: return file+" · "+issue
+		issue = Library.WorldSpecies.collect(row.data,row.data.bundled)
+		if not issue and row.data.has("generator"): issue = Tiles.collect(row.data.get_or_add("world_tiles",{}),row.data.generator)
+		if issue: return issue
 		var title = row.title
 		var installed = Library.list_entries("world")
+		# 安装标记丢失或版本名变更时，不再复制已有的相同世界。
+		var prior = _same_world(installed,row.data)
+		if prior:
+			if Library.write_text(marker,prior): return "无法记录附带世界的安装状态。"
+			continue
 		var index = 1
 		while installed.has(title) or FileAccess.file_exists(Library.ROOT+"world/"+title.sha256_text()+".json"):
 			index += 1
@@ -34,15 +42,22 @@ static func install(menu):
 			if not edition or index>2: suffix += " "+str(index)
 			title = row.title.left(24-suffix.length())+suffix
 		row.data.get_or_add("profile",{"description":""}).name = title
-		issue = Library.WorldSpecies.collect(row.data,row.data.bundled)
-		if not issue and row.data.has("generator"): issue = Tiles.collect(row.data.get_or_add("world_tiles",{}),row.data.generator)
-		if not issue: issue = Library.save("world",title,row.data,"","",{"source":"随附"})
+		issue = Library.save("world",title,row.data,"","",{"source":"随附"})
 		if issue: return issue
 		var stamp = FileAccess.open(marker,FileAccess.WRITE)
 		if not stamp: return "无法记录附带世界的安装状态。"
 		stamp.store_string(title)
 		stamp.close()
 	return preload("workshop_samples.gd").install(menu.settings)
+
+
+static func _same_world(installed,world):
+	var probe = world.duplicate()
+	probe.profile = world.get("profile",{}).duplicate()
+	for title in installed:
+		probe.profile.name = title
+		if installed[title]==probe: return title
+	return ""
 
 
 static func _install_tiles():

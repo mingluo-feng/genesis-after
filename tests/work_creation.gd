@@ -48,7 +48,7 @@ func _run():
 				"pen": shelf.get_child(-1)._save()
 				"narrative": shelf.narrative_form._save()
 				"voice": shelf.voice_form.hide()
-				"activity","wonder_def":
+				"activity","wonder_def","facility":
 					assert(shelf.get_child(-1).has_method("_apply"),shelf.note.text)
 					shelf.get_child(-1)._apply()
 				"fill":

@@ -207,7 +207,7 @@ func run():
 				await shot("voice")
 				check(shelf.voice_form.visible,"语言包工作区")
 				shelf.voice_form.hide()
-			elif kind in ["activity","wonder_def"]:
+			elif kind in ["activity","wonder_def","facility"]:
 				await shot(kind)
 				shelf.get_child(-1)._apply()
 				check(shelf._parse()!=null,"奇观定义")

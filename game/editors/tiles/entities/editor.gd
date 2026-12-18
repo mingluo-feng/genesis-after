@@ -13,6 +13,7 @@ var toggle: Button
 var note = Label.new()
 var files = FileDialog.new()
 var writing = false
+var library_mode = false
 
 
 func _init():
@@ -62,6 +63,7 @@ func _ready():
 	col.add_theme_constant_override("separation",12)
 	var top = _row(col)
 	enabled.text = "启用用地与设施演化"
+	enabled.visible = not library_mode
 	top.add_child(enabled)
 	title_field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title_field.placeholder_text = "规则包名称"
@@ -69,7 +71,7 @@ func _ready():
 	_button(top,"导入 JSON",_file.bind(false))
 	_button(top,"导出 JSON",_file.bind(true))
 	_button(top,"内置预设",edit.bind(Catalog.defaults()))
-	_label(col,"启用后，用地和设施参与生产。规则随本局保存。")
+	_label(col,"编辑用地或设施及其依赖，确认后返回作品草稿。" if library_mode else "启用后，用地和设施参与生产。规则随本局保存。")
 	var body = _row(col)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var left = VBoxContainer.new()
@@ -95,7 +97,7 @@ func _ready():
 	_button(bottom,"检查规则",_commit)
 	bottom.add_spacer(false)
 	_button(bottom,"取消",hide)
-	_button(bottom,"应用到下一局",_apply)
+	_button(bottom,"带回作品" if library_mode else "应用到下一局",_apply)
 	add_child(files)
 	files.access = FileDialog.ACCESS_FILESYSTEM
 	files.filters = PackedStringArray(["*.json ; 用地与设施规则包"])

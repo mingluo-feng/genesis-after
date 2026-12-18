@@ -5,7 +5,7 @@ const Library = Package.Library
 const Packs = Package.Sim.Packs
 const Types = preload("res://simulation/tiles/tile_types.gd")
 const UI = preload("res://game/ui/observer_style.gd")
-const LABELS = {"tile":"地块","space":"母图","complete":"完整地图","people":"种族","nation":"国家","world":"世界"}
+const LABELS = {"facility":"用地与设施","tile":"地块","space":"母图","complete":"完整地图","people":"种族","nation":"国家","world":"世界"}
 var menu
 var items = ItemList.new()
 var name_field = LineEdit.new()
@@ -114,6 +114,8 @@ func open_source(snapshot,label):
 	summary.tooltip_text = source.get("profile",{}).get("description","")
 	var tiles = source.get("world_tiles",{}).merged(source.get("generator",{}).get("types",{}))
 	for tile in tiles.values(): _add("tile",tile.name,_owned(tile,"type/"+tile.id))
+	if source.get("entities",{}) and not Library.Simulation.EntityCatalog.problem(source.entities):
+		for pack in preload("works.gd").facilities(source.entities): _add("facility",pack.name,pack)
 	var profiles = snapshot.get("species",{}).duplicate()
 	for row in source.get("world_species",{}).values(): profiles[Library.Species.key(row.profile)] = row.profile
 	for key in profiles: _add("people",profiles[key].name,_owned(profiles[key],"species/"+key))
@@ -190,7 +192,7 @@ func _store(kind,label,copy):
 			preload("world_tiles.gd").rekey(copy,Types.identity(label))
 			var issue = Types.problem(copy)
 			if issue: return issue
-		"people","nation","space","complete":
+		"people","nation","space","complete","facility":
 			var issue = preload("works.gd").issue(kind,copy,menu.settings)
 			if issue: return issue
 		"world":

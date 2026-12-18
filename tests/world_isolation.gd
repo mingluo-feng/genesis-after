@@ -27,6 +27,12 @@ func _run():
 	var local_profile = {"name":"我的月精灵","description":"自编","traits":[]}
 	assert(not L.save("people","月精灵",local_profile))
 	assert(not L.write_text(preload("res://game/world/workshop_samples.gd").MARKER,""))
+	# 既有工坊中允许保留不同名的同一份定义、同名的自创作品。
+	var catalog = W.facilities(W.S.EntityCatalog.defaults())
+	assert(not L.save("facility","我的农田",catalog.front()))
+	var own = catalog.front().duplicate(true)
+	own.definitions.front().pace = 16.0
+	assert(not L.save("facility","牧场",own))
 	screen = Scene.instantiate()
 	root.add_child(screen)
 	await process_frame
@@ -36,6 +42,11 @@ func _run():
 	var people = L.list_entries("people")
 	assert(people["月精灵"]==local_profile and not people.has("人类") and people.has("集群智械"))
 	assert(L.list_entries("tile").has("微光原"))
+	var installed = L.list_entries("facility")
+	assert(installed.size()==8 and not installed.has("农田"))
+	assert(installed["我的农田"]==catalog.front() and installed["牧场"]==own)
+	assert(not L.list_entries("nation").has("托码头"))
+	assert(L.list_entries("nation").size()==20)
 	var before = _personal()
 	var draft = preload("res://game/world/world_templates.gd").create(panel.defaults,"")
 	draft.profile = {"name":"访客世界","description":"封闭世界包"}
@@ -81,6 +92,11 @@ func _run():
 	assert(not shelf.transfer.inspect("trait_pack",T.encode("trait_pack",{"独立灯":local})))
 	shelf.close()
 	shelf.open("通用特性库")
+	# 此工坊只有地块特性，需先切回通用特性再检查属性引用。
+	var tab = shelf.categories["通用特性库"].keys().find("trait_pack")
+	shelf.subtype.select(tab)
+	shelf._kind(tab)
+	assert(shelf.kind=="trait_pack" and shelf._parse().has("units"))
 	shelf._manage()
 	var list = shelf.manager.library
 	for i in list.item_count: assert(list.get_item_metadata(i)[0]!=id)

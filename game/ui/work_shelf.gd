@@ -408,7 +408,7 @@ func _kind(index,entries=null):
 	example.visible = kind in ["trait_pack","entity"]
 	initial.visible = false
 	extract.text = "提取素材" if kind=="world" else "从世界提取"
-	extract.visible = kind=="world" or panel!=null and kind in ["activity","tile","complete","space","partition_plan","fill","people","nation","trait_pack","entity"]
+	extract.visible = kind=="world" or panel!=null and kind in ["facility","activity","tile","complete","space","partition_plan","fill","people","nation","trait_pack","entity"]
 	_refresh()
 	if kind=="world":
 		if list.item_count:
@@ -669,6 +669,12 @@ func _show_preview(data):
 	elif kind=="nation":
 		lines.append(data.name+"　"+data.get("story",""))
 		lines.append("制度与投入　"+Works.S.Packs.policy_summary(data.policy))
+	elif kind=="facility":
+		lines.append(data.name+"　·　用地与设施")
+		for part in data.definitions:
+			lines.append(part.name+"　"+("启用" if part.get("enabled",true) else "停用"))
+			for key in part.get("effects",{}):
+				lines.append("　"+{"food_capacity":"储粮容量","yield_percent":"产量百分比","work_percent":"劳作百分比"}.get(key,key)+" "+_value(part.effects[key]))
 	elif kind=="activity":
 		var activity = Works.S.Packs.Behavior.entity_trait(Works.activity_trial(data))
 		if activity: lines.append("活动 · "+activity.get("name","地区活动"))
@@ -1202,6 +1208,7 @@ func _extract():
 		"fill":
 			if panel.map_ready and panel.sample.frozen.has("biomes"):
 				d = Works.fill_recipe(panel.sample.frozen.biomes,panel.genesis_pack)
+		"facility": d = plan.get("entities",{}).duplicate(true)
 		"activity":
 			var c = plan.bundled.get(host.trim_prefix("country/"),{})
 			if c.has("entity_rules"): d = Works.S.Packs.Behavior.definition(c.entity_rules)
@@ -1342,6 +1349,16 @@ func _studio():
 				voice_form.applied.connect(func(work):
 					if work: _present(title.text,work))
 			voice_form.open(d,true)
+		"facility":
+			var studio = preload("res://game/editors/tiles/entities/editor.gd").new()
+			studio.library_mode = true
+			add_child(studio)
+			studio.title = "用地与设施 · 作品草稿"
+			studio.applied.connect(func(work):
+				if work: _present(title.text,work))
+			studio.visibility_changed.connect(func():
+				if not studio.visible: studio.queue_free())
+			studio.edit(d)
 		"activity":
 			var studio = preload("res://game/editors/entities/editor.gd").new()
 			add_child(studio)
@@ -1478,6 +1495,13 @@ func _create():
 	elif kind=="people": _native(L.Species.blank())
 	elif kind in ["trait_pack","entity"]:
 		title.grab_focus()
+	elif kind=="facility":
+		var pack = Works.example(kind,menu.settings)
+		pack.name = "新用地"
+		pack.definitions[0].id = "land_"+L.Simulation.Genesis.A.uuid().replace("-","").left(12)
+		pack.definitions[0].name = pack.name
+		_present("",pack)
+		_studio()
 	elif kind=="activity":
 		_present("",{"entity_base":Works.S.Packs.Behavior.Base.blank(),"deposit":{"name":"遗留物","area":1}})
 		_studio()

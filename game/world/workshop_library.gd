@@ -4,7 +4,7 @@ const WORLD_VERSION = 5
 # 独立作品共享可引用属性。世界包的定义仅在该世界的草稿中可见。
 const DEFINITION_SOURCES = ["trait_pack","tile","people","nation","entity","complete","fill"]
 const MAP_WORKS = ["space","partition_plan","complete","fill"]
-const SHARED = MAP_WORKS + ["world","tile","surface_feature","relief","people","nation","entity","activity","wonder_def","trait_pack","voice","narrative","pen","accent"]
+const SHARED = MAP_WORKS + ["world","tile","surface_feature","relief","people","nation","entity","activity","facility","wonder_def","trait_pack","voice","narrative","pen","accent"]
 
 static func version(kind):
 	if kind=="world": return WORLD_VERSION

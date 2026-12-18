@@ -14,7 +14,7 @@ const CATEGORIES = {
 	"基础地块库":{"tile":"基础地块"},
 	"地图库":{"space":"母图","partition_plan":"母图生成方案","fill":"地块填充方案","complete":"完整地图"},
 	"种族库":{"people":"种族"},"国家库":{"nation":"国家"},
-	"通用实体库":{"entity":"地图实体与设施","activity":"地区活动实体","wonder_def":"实体"},
+	"通用实体库":{"facility":"用地与设施","entity":"自定义实体","activity":"地区活动实体","wonder_def":"实体"},
 	"通用特性库":{"trait_pack":"通用特性"},
 	"文风库":{"voice":"引语与题记","narrative":"叙事包","pen":"国家译笔","accent":"种族口吻"}}
 
@@ -47,6 +47,7 @@ static func example(kind,panel):
 			p.traits[tid] = {"name":"魔力","attrs":[m],"rules":[rid]}
 			if kind=="entity": p.templates[K.A.uuid()] = {"kind":"entity","name":"新实体","traits":[tid]}
 			return p
+		"facility": return facilities(S.EntityCatalog.defaults()).front()
 		"activity": return S.Packs.Behavior.fireflies()
 		"wonder_def":
 			var w = S.Wonders.blank()
@@ -138,6 +139,7 @@ static func _definition_problem(kind,d,panel):
 		"activity":
 			if not S.Packs.Behavior._fields(d,["entity_base"],["activity","deposit","contact","archive","birth","feedback"]): return "地区活动定义无效"
 			return S.Packs.Behavior.problem(activity_trial(d))
+		"facility": return S.EntityCatalog.problem(d)
 		"wonder_def": return S.Wonders.problem(d)
 		"voice": return Voice.problem(d)
 		"accent": return "" if accents().has(d.get("skill")) else "种族口吻无效"
@@ -160,6 +162,41 @@ static func _definition_problem(kind,d,panel):
 			if d.has("groups") or d.get("basis") not in ["area","count"]: return "填充方案只按面积或地区数量分配"
 			return G.problem(d)
 	return "未知作品"
+
+# 每件用地作品带齐建造条件等引用，定义顺序与原包一致。
+static func facilities(pack):
+	var result = []
+	var rows = pack.get("definitions",[])
+	var index = {}
+	for row in rows: index[row.id] = row
+	for row in rows:
+		var required = {}
+		var pending = [row.id]
+		while pending:
+			var key = pending.pop_back()
+			if required.has(key): continue
+			required[key] = true
+			var part = index[key]
+			pending.append_array(part.get("overlap",[]))
+			for field in ["requires","nearby","excludes"]:
+				pending.append_array(part.get("when",{}).get(field,[]))
+		var definitions = rows.filter(func(d):return required.has(d.id))
+		result.append({"format":S.EntityCatalog.FORMAT,"name":row.name,"definitions":definitions.duplicate(true)})
+	return result
+
+
+static func _merge_facility(plan,d):
+	var pack = plan.get("entities",{})
+	if not pack:
+		plan.entities = d
+		return ""
+	var existing = {}
+	for item in pack.definitions: existing[item.id] = item
+	for item in d.definitions:
+		if not existing.has(item.id): pack.definitions.append(item)
+		elif existing[item.id]!=item: return "用地与设施编号冲突 · "+item.name
+	return S.EntityCatalog.problem(pack)
+
 
 static func activity_trial(d):
 	var country = {"id":"trial","name":"试验","stats":{"pop":1,"tech":1,"rule":1,"culture":1}}
@@ -397,6 +434,9 @@ static func apply(panel,kind,items,host):
 			"tile":
 				if plan.get_or_add("world_tiles",{}).has(d.id): return "地块已存在"
 				plan.world_tiles[d.id] = d.duplicate(true)
+			"facility":
+				err = _merge_facility(plan,d)
+				if err: return err
 			"activity":
 				var cid = host.trim_prefix("country/")
 				if not plan.bundled.has(cid): return "请选择地区活动实体所属国家"
