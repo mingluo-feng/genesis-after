@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0.24" y2="1">
+      <stop stop-color="#fff4bc"/>
+      <stop offset=".5" stop-color="#f3bc58"/>
+      <stop offset=".78" stop-color="#c98736"/>
+      <stop offset="1" stop-color="#ffdf88"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#0b1c35"/>
+      <stop offset=".52" stop-color="#146077"/>
+      <stop offset="1" stop-color="#071d32"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff5ae"/>
+      <stop offset=".5" stop-color="#ffbe41"/>
+      <stop offset="1" stop-color="#ed6c28"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="128" cy="128" r="109"/></clipPath>
+  </defs>
+  <circle cx="128" cy="128" r="126" fill="#08192b"/>
+  <circle cx="128" cy="128" r="122" fill="url(#gold)"/>
+  <circle cx="128" cy="128" r="113" fill="#071b30"/>
+  <g clip-path="url(#disc)">
+    <circle cx="128" cy="128" r="109" fill="url(#sky)"/>
+    <path fill="#ffe598" d="M128 20l4 14-4 8-4-8zM59 58l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM194 48l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/>
+    <circle cx="128" cy="99" r="49" fill="url(#sun)"/>
+    <path fill="#ffdb7d" d="M20 105h62v4zm216-10h-70v4z"/>
+    <path fill="#389697" d="M3 154L51 111l14 10 32-40 50 57 39-61 70 80v66H0z"/>
+    <path fill="#103449" d="M97 81l50 57-9 14-53-15 15-28-10 3zm89-4 70 80-94 4 30-31-12 1 13-18-11-9z"/>
+    <path fill="#fff4cf" d="M65 121l32-40 39 45-30-19 4 14-19-21-3 8zm89 6 32-50 38 44-29-17 3 12-16-17-12 19 1-9z"/>
+    <path fill="#68d6be" d="M0 115l44 18 42 24 46-7 43 6 81-39v139H0z"/>
+    <path fill="#08253a" d="M0 125l52 20 42 18 56-3 22 3 84-36v129H0z"/>
+    <path fill="url(#gold)" d="M99 151h68c-31 6-61 10-61 15 0 7 75 4 75 23 0 17-62 21-64 54H64c4-35 86-44 86-53 0-8-71-6-71-21 0-9 30-13 48-16z"/>
+    <path fill="#1f6573" d="M6 161l73 31-61-13zm244 6-57 31 62-19z"/>
+  </g>
+</svg>

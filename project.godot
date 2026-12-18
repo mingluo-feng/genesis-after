@@ -3,6 +3,7 @@ config_version=5
 
 [application]
 config/name="创世纪-以后"
+config/icon="res://icon.svg"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="GenesisEvolution9"
 run/main_scene="res://world.tscn"

@@ -26,7 +26,7 @@ def build(engine, output):
         game = Path(tmp) / TITLE
         project.mkdir()
         game.mkdir()
-        for pattern in ("project.godot", "world.tscn", "export_presets.cfg"):
+        for pattern in ("project.godot", "world.tscn", "export_presets.cfg", "icon.svg"):
             for path in ROOT.glob(pattern):
                 shutil.copy2(path, project)
         # 只收集正式运行目录。试验场和测试不参与导出。
